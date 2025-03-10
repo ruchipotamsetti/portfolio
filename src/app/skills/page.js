@@ -1,7 +1,7 @@
 import { Divider } from "@mui/material";
 import "./skills.css";
 
-const Skills = ()=>{
+export default function Skills() {
     return(
         <section id='skills' >
             <h1 style={{paddingTop:"50px", fontSize:"3.5rem", marginBottom:"5px"}}>Skills</h1>
@@ -169,5 +169,3 @@ const Skills = ()=>{
         </section>
     );
 }
-
-export default Skills;

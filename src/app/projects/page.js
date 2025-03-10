@@ -1,24 +1,11 @@
 import { Box, Divider} from "@mui/material";
 import Grid from '@mui/material/Grid2';
-import { styled } from '@mui/material/styles';
-import Paper from '@mui/material/Paper';
 import ProjectCard from "./ProjectCard";
 
-const Projects = () => {
+export default function Projects() {
     const projects = ["Project1", "Project2", "Project3",
         "Project4", "Project5", "Project6"
     ]
-
-    const Item = styled(Paper)(({ theme }) => ({
-        backgroundColor: '#fff',
-        ...theme.typography.body2,
-        padding: theme.spacing(1),
-        textAlign: 'center',
-        color: theme.palette.text.secondary,
-        ...theme.applyStyles('dark', {
-          backgroundColor: '#1A2027',
-        }),
-      }));
 
     return(
         <section id="projects">
@@ -48,5 +35,3 @@ const Projects = () => {
         </section>
     );
 }
-
-export default Projects;

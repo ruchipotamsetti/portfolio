@@ -1,5 +1,5 @@
 import { Box, Divider } from "@mui/material";
-const Experience = () => {
+export default function Experience() {
     return(
         <section id="experience" sx={{marginTop:"20px"}}>
             <h1 style={{paddingTop:"50px", fontSize:"3.5rem", marginBottom:"5px"}}>Experience</h1>
@@ -28,5 +28,3 @@ const Experience = () => {
         </section>
     );
 }
-
-export default Experience;
