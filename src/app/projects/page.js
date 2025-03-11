@@ -3,9 +3,24 @@ import Grid from '@mui/material/Grid2';
 import ProjectCard from "./ProjectCard";
 
 export default function Projects() {
-    const projects = ["Project1", "Project2", "Project3",
-        "Project4", "Project5", "Project6"
-    ]
+    const projects = [
+        {
+            title: "Todo App",
+            description: "A Todo App created using React + Chakra + Golang. Using MongoDB as the database. Hosted using Railways.",
+            tools: ["React", "Chakra", "Golang", "MongoDB", "Tanstack Query"],
+            image: "/todo2.png",
+            github: "https://github.com/ruchipotamsetti/Todo",
+            live: "https://todo-production-7a52.up.railway.app"
+        },
+        {
+            title: "Portfolio",
+            description: "A single page application that shows my skills and projects.",
+            tools: ["Next.js", "Material UI", "Vercel"],
+            image: "portfolio.png",
+            github: "https://github.com/ruchipotamsetti/portfolio",
+            live: "https://ruchitapotamsetti.vercel.app/"
+        }
+    ];
 
     return(
         <section id="projects">
@@ -13,22 +28,11 @@ export default function Projects() {
             <Divider></Divider>
             <Box sx={{marginTop:"30px"}}>
                 <Grid container rowSpacing={2} columnSpacing={{ xs: 1, sm: 2, md: 3 }}>
-                    <Grid size={6}>
-                      {/* <Item>1</Item> */}
-                      <ProjectCard/>
-                    </Grid>
-                    <Grid size={6}>
-                      {/* <Item>2</Item> */}
-                      <ProjectCard/>
-                    </Grid>
-                    <Grid size={6}>
-                      {/* <Item>3</Item> */}
-                      <ProjectCard/>
-                    </Grid>
-                    <Grid size={6}>
-                      {/* <Item>4</Item> */}
-                      <ProjectCard/>
-                    </Grid>
+                    {projects.map((project, index) => (
+                        <Grid size={6} key={index}>
+                            <ProjectCard project={project}/>
+                        </Grid>
+                    ))}
                 </Grid>
             </Box>
             
