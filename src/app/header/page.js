@@ -74,11 +74,18 @@ const header = () => {
     }
 
     const handleScroll = (id) => {
-        navigate.push(`#${id}`, undefined, { shallow: true });
-        const element = document.getElementById(id);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth", block:"start"});
-        }
+        // navigate.push(`#${id}`, undefined, { shallow: true });
+        // const element = document.getElementById(id);
+        // if (element) {
+        //   element.scrollIntoView({ behavior: "smooth", block:"start"});
+        // }
+        navigate.replace(`#${id}`);
+        setTimeout(() => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        }, 100); // Delay ensures the element is available
     };
       
     if (!mode) {
@@ -95,7 +102,7 @@ const header = () => {
             <div className="header-content" style={{backgroundColor: headerBackgroundColor}}>
                 <p onClick={()=>{handleScroll("home")}}>Home</p>
                 <p onClick={()=>{handleScroll("experience")}}>Experience</p>
-                <p onClick={()=>{handleScroll("projects")}}>Projects</p>
+                <p onClick={()=>{handleScroll("projects")}} scroll={false}>Projects</p>
                 {/* <a href="#projects">Test</a> */}
                 <p onClick={()=>{handleScroll("skills")}}>Skills</p>
                 <p onClick={()=>{handleScroll("contact")}}>Contact Me</p>
