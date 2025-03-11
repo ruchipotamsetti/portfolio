@@ -29,7 +29,7 @@ export default function Projects() {
             <Box sx={{marginTop:"30px"}}>
                 <Grid container rowSpacing={2} columnSpacing={{ xs: 1, sm: 2, md: 3 }}>
                     {projects.map((project, index) => (
-                        <Grid size={6} key={index}>
+                        <Grid size={{ xs: 12, md: 6 }} key={index}>
                             <ProjectCard project={project}/>
                         </Grid>
                     ))}

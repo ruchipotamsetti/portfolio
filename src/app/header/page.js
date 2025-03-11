@@ -98,7 +98,7 @@ const header = () => {
                 <p onClick={()=>{handleScroll("projects")}}>Projects</p>
                 {/* <a href="#projects">Test</a> */}
                 <p onClick={()=>{handleScroll("skills")}}>Skills</p>
-                <p onClick={()=>{handleScroll("contact")}}>Contact Me</p>
+                {/* <p onClick={()=>{handleScroll("contact")}}>Contact Me</p> */}
                 {currentMode == "light"  &&
                     <button className="modeButton" style={{color:"black"}} onClick={handleClick} >
                         <LightModeOutlinedIcon fontSize="small"/>
@@ -142,7 +142,7 @@ const header = () => {
                         <MenuItem onClick={()=>{handleScroll("experience")}}>Experience</MenuItem>
                         <MenuItem onClick={()=>{handleScroll("projects")}}>Projects</MenuItem>
                         <MenuItem onClick={()=>{handleScroll("skills")}}>Skills</MenuItem>
-                        <MenuItem onClick={()=>{handleScroll("contact")}}>Contact Me</MenuItem>
+                        {/* <MenuItem onClick={()=>{handleScroll("contact")}}>Contact Me</MenuItem> */}
                     </Menu>
                 </div>
                 <div>

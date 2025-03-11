@@ -4,10 +4,10 @@ export default function Experience() {
         <section id="experience" sx={{marginTop:"20px"}}>
             <h1 style={{paddingTop:"50px", fontSize:"3.5rem", marginBottom:"5px"}}>Experience</h1>
             <Divider></Divider>
-            <Box sx={{marginTop:"20px"}}>
+            <Box sx={{marginTop:"20px", maxWidth:"100rem"}}>
                 <Box component={"h3"} sx={{marginBottom:"0px"}}>Software Engineer | Ness Digital Engineering Pvt.Ltd.</Box>
                 <p style={{fontSize:"0.87rem", marginTop:"2px"}}>February 2023- August 2024</p>
-                <ul>
+                <ul style={{paddingLeft:"28px"}}>
                     <li>Worked in a scrum team to develop major components towards the migration of Pearson Test Prep, by learning
                     new frameworks- Material UI, and Next.js.</li>
                     <li>Modularized exam navigation and progress-tracking system, reducing codebase by 300 lines and enhancing code
