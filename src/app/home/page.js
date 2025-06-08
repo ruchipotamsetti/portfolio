@@ -40,7 +40,7 @@ const Home = () => {
       <p>An aspiring Software Engineer!</p>
       <Button variant="contained"
         sx={theme.palette.mode === 'dark' ? darkButtonStyle : buttonStyle}
-        href="https://drive.google.com/file/d/1-2hr9-6f-_RvumOsB5DNhbAD7KE4w2vo/view?usp=drive_link"
+        href="https://drive.google.com/file/d/1DnNp-BY5sn9WdEkPvU3aggIbHHLjUiL7/view?usp=sharing"
         target="_blank"
         rel="noopener noreferrer" // Security best practice
       >Download CV</Button>
@@ -51,7 +51,7 @@ const Home = () => {
         <IconButton sx={theme.palette.mode === 'dark' ? darkSocialButtonStyle : socialButtonStyle} href="https://www.linkedin.com/in/ruchita-potamsetti/" target="_blank">
           <LinkedInIcon />
         </IconButton>
-        <IconButton sx={theme.palette.mode === 'dark' ? darkSocialButtonStyle : socialButtonStyle} href="mailto:potamsettiruchita@gmail.com" target="_blank">
+        <IconButton sx={theme.palette.mode === 'dark' ? darkSocialButtonStyle : socialButtonStyle} href="mailto:ruchita.potamsetti@outlook.com" target="_blank">
           <EmailIcon />
         </IconButton>
       </Box>
