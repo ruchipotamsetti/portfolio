@@ -19,7 +19,15 @@ export default function Projects() {
             image: "portfolio.png",
             github: "https://github.com/ruchipotamsetti/portfolio",
             live: "https://ruchitapotamsetti.vercel.app/"
-        }
+        },
+        {
+            title: "Multi-Tool Research Agent",
+            description: "An intelligent agent that processes uploaded research papers to extract content, classify domain, summarize findings, retrieve related works, and suggest novel research directions.",
+            tools: ["Python", "Spacy", "Groq", "PyMuPDF", "Streamlit"],
+            image: "multi-tool-ra.png",
+            github: "https://github.com/ruchipotamsetti/multi-tool-ra",
+            live: "https://multi-tool-ra.streamlit.app/"
+        },
     ];
 
     return(

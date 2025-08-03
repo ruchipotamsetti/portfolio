@@ -23,7 +23,7 @@ export default function ProjectCard({project}){
             border: theme.palette.mode === "dark" ? "0.1px solid rgb(83 83 83)" : "0.1px solid #e0e0e0"
             }}
         >
-            <CardMedia sx={{ height: isMobile ? 190: 250 }} image={project.image} title="todo"></CardMedia>
+            <CardMedia sx={{ height: isMobile ? 190: 220 }} image={project.image} title="todo"></CardMedia>
             <CardContent sx={{height:"150px", paddingBottom:"0px"}}>
                 <Typography variant={isMobile ? "h6" : "h5"} component="div">{project.title}</Typography>
                 <Typography variant="body2">{project?.description}</Typography>
