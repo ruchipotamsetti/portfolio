@@ -40,7 +40,7 @@ const Home = () => {
       <p>An aspiring Software Engineer!</p>
       <Button variant="contained"
         sx={theme.palette.mode === 'dark' ? darkButtonStyle : buttonStyle}
-        href="https://drive.google.com/file/d/1DnNp-BY5sn9WdEkPvU3aggIbHHLjUiL7/view?usp=sharing"
+        href="https://drive.google.com/file/d/1SBnhbymNMUUr2srAPI4F4debc8OQtJZZ/view?usp=sharing"
         target="_blank"
         rel="noopener noreferrer" // Security best practice
       >Download CV</Button>

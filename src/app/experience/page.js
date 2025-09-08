@@ -5,6 +5,13 @@ export default function Experience() {
             <h1 style={{paddingTop:"50px", fontSize:"3.5rem", marginBottom:"5px"}}>Experience</h1>
             <Divider></Divider>
             <Box sx={{marginTop:"20px", maxWidth:"100rem"}}>
+                <Box component={"h3"} sx={{marginBottom:"0px"}}>Graduate Student Assistant |  Biochemistry and Molecular Biology Dept., University of Florida</Box>
+                <p style={{fontSize:"0.87rem", marginTop:"2px"}}>July 2025- Present</p>
+                <ul style={{paddingLeft:"28px"}}>
+                    <li><Box sx={{fontWeight:700, display:"inline"}}>SAMI Project:</Box> Prototyped a multi-agent LLM pipeline (Planner–Executor–Evaluator architecture) using GPT-4o and LangChain to autonomously generate, execute, and refine code for multi-step biological data analysis (normalization, clustering, integration, visualization).</li>
+                    <li><Box sx={{fontWeight:700, display:"inline"}}>Automated MFA Project:</Box> Validated and adapted an external 13C metabolic flux analysis (MFA) algorithm to UF datasets, running large-scale computations on HiPerGator using SLURM scripts; optimized workflows for sensitivity analysis and experimental data visualization.</li>
+                    <li>Gained hands-on experience in agentic AI architectures, large-scale biological data processing, and high-performance computing (HPC) for biomedical applications.</li>
+                </ul>
                 <Box component={"h3"} sx={{marginBottom:"0px"}}>Software Engineer | Ness Digital Engineering Pvt.Ltd.</Box>
                 <p style={{fontSize:"0.87rem", marginTop:"2px"}}>February 2023- August 2024</p>
                 <ul style={{paddingLeft:"28px"}}>
