@@ -4,6 +4,10 @@ import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import EmailIcon from '@mui/icons-material/Email';
 import { useTheme } from '@mui/material/styles';
+import { Viewer } from '@react-pdf-viewer/core';
+import '@react-pdf-viewer/core/lib/styles/index.css';
+import '@react-pdf-viewer/default-layout/lib/styles/index.css';
+import { useState } from "react";
 
 const Home = () => {
   const theme = useTheme();
@@ -33,16 +37,37 @@ const Home = () => {
     color: "white",
   };
 
+  const [numPages, setNumPages] = useState(null);
+
+  const onDocumentLoadSuccess = ({ numPages }) => {
+    setNumPages(numPages);
+  };
+
   return (
-    <section id="home" style={{ marginTop: "100px", textAlign: "center" }}>
-      <h1 style={{ paddingTop: "100px", fontSize: "3.5rem", marginBottom: "10px" }}>Ruchita Potamsetti</h1>
+    <section id="home" style={{ marginTop: "100px", textAlign: "center", padding: "0 20px" }}>
+      <img 
+        src="/portfolio_pic.jpg" 
+        alt="Ruchita Potamsetti" 
+        style={{ 
+          width: "250px", 
+          height: "250px",
+          maxWidth: "80vw",
+          maxHeight: "80vw",
+          borderRadius: "50%", 
+          objectFit: "cover",
+          marginTop: "50px",
+          display: "block",
+          marginLeft: "auto",
+          marginRight: "auto"
+        }} 
+      />
+      <h1 style={{ fontSize: "clamp(2rem, 8vw, 3.5rem)", marginBottom: "10px", marginTop: "10px"}}>Ruchita Potamsetti</h1>
       <p>I am a Graduate Student at the University of Florida</p>
       <p>An aspiring Software Engineer!</p>
       <Button variant="contained"
         sx={theme.palette.mode === 'dark' ? darkButtonStyle : buttonStyle}
-        href="https://drive.google.com/file/d/1SBnhbymNMUUr2srAPI4F4debc8OQtJZZ/view?usp=sharing"
-        target="_blank"
-        rel="noopener noreferrer" // Security best practice
+        href="resume.pdf"
+        download="Ruchita_Potamsetti_Resume.pdf"
       >Download CV</Button>
       <Box sx={{ marginTop: "10px" }}>
         <IconButton sx={theme.palette.mode === 'dark' ? darkSocialButtonStyle : socialButtonStyle} href="https://github.com/ruchipotamsetti" target="_blank">
