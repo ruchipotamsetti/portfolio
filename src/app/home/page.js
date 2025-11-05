@@ -61,8 +61,8 @@ const Home = () => {
         }} 
       />
       <h1 style={{ fontSize: "clamp(2rem, 8vw, 3.5rem)", marginBottom: "10px", marginTop: "10px"}}>Ruchita Potamsetti</h1>
-      <p>I am a Graduate Student at the University of Florida</p>
-      <p>An aspiring Software Engineer!</p>
+      <p style={{fontWeight:"bold"}}>"Building intelligent systems that make technology more human"</p>
+      <p>Graduate Student at the University of Florida</p>
       <Button variant="contained"
         sx={theme.palette.mode === 'dark' ? darkButtonStyle : buttonStyle}
         href="resume.pdf"
