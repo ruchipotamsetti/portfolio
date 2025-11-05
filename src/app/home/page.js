@@ -51,7 +51,7 @@ const Home = () => {
         <IconButton sx={theme.palette.mode === 'dark' ? darkSocialButtonStyle : socialButtonStyle} href="https://www.linkedin.com/in/ruchita-potamsetti/" target="_blank">
           <LinkedInIcon />
         </IconButton>
-        <IconButton sx={theme.palette.mode === 'dark' ? darkSocialButtonStyle : socialButtonStyle} href="mailto:ruchita.potamsetti@outlook.com" target="_blank">
+        <IconButton sx={theme.palette.mode === 'dark' ? darkSocialButtonStyle : socialButtonStyle} href="mailto:potamsettiruchita@gmail.com" target="_blank">
           <EmailIcon />
         </IconButton>
       </Box>
