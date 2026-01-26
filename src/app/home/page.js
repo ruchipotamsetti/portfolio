@@ -65,7 +65,7 @@ const Home = () => {
       <p>Graduate Student at the University of Florida</p>
       <Button variant="contained"
         sx={theme.palette.mode === 'dark' ? darkButtonStyle : buttonStyle}
-        href="resume.pdf"
+        href="Ruchita_Potamsetti_Resume.pdf"
         download="Ruchita_Potamsetti_Resume.pdf"
       >Download CV</Button>
       <Box sx={{ marginTop: "10px" }}>
@@ -75,7 +75,7 @@ const Home = () => {
         <IconButton sx={theme.palette.mode === 'dark' ? darkSocialButtonStyle : socialButtonStyle} href="https://www.linkedin.com/in/ruchita-potamsetti/" target="_blank">
           <LinkedInIcon />
         </IconButton>
-        <IconButton sx={theme.palette.mode === 'dark' ? darkSocialButtonStyle : socialButtonStyle} href="mailto:potamsettiruchita@gmail.com" target="_blank">
+        <IconButton sx={theme.palette.mode === 'dark' ? darkSocialButtonStyle : socialButtonStyle} href="mailto:ruchita.potamsetti@outlook.com" target="_blank">
           <EmailIcon />
         </IconButton>
       </Box>
