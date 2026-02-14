@@ -24,7 +24,7 @@ export default function ProjectCard({project}){
             }}
         >
             <CardMedia sx={{ height: isMobile ? 190: 220 }} image={project.image} title="todo"></CardMedia>
-            <CardContent sx={{height:"150px", paddingBottom:"0px"}}>
+            <CardContent sx={{pb: 2}}>
                 <Typography variant={isMobile ? "h6" : "h5"} component="div">{project.title}</Typography>
                 <Typography variant="body2">{project?.description}</Typography>
                 <Stack direction="row" spacing={1} sx={{margin:"5px 0px", flexWrap:"wrap", gap: "8px 5px"}}>
@@ -33,7 +33,7 @@ export default function ProjectCard({project}){
                 ))}
                 </Stack>
             </CardContent>
-            <CardActions sx={{marginTop:"5px", paadingTop:"0px"}}>
+            <CardActions sx={{mt: '5px', pt: 0, justifyContent: 'flex-end', gap: 1}}>
                 {project?.github && 
                     <IconButton sx={theme.palette.mode === 'dark' ? darkSocialButtonStyle : socialButtonStyle} href={project?.github} target="_blank">
                         <GitHubIcon/>
