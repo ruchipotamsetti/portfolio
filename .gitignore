@@ -23,6 +23,13 @@
 # misc
 .DS_Store
 *.pem
+Thumbs.db
+Desktop.ini
+
+# editor
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 
 # debug
 npm-debug.log*
