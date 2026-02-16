@@ -165,7 +165,7 @@ export default function Header(): JSX.Element {
           {/* Theme toggle — right side */}
           <button
             type="button"
-            className="flex items-center justify-center rounded-md border border-transparent p-2 transition-transform duration-200 hover:-translate-y-0.5"
+            className="flex items-center justify-center rounded-md border border-transparent p-2 transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--nav-hover-color)]"
             onClick={toggleTheme}
             aria-label={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
           >
@@ -196,7 +196,7 @@ export default function Header(): JSX.Element {
 
           <button
             type="button"
-            className="rounded-md p-2"
+            className="rounded-md p-2 transition-colors duration-200 hover:text-[var(--nav-hover-color)]"
             onClick={toggleTheme}
             aria-label={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
           >

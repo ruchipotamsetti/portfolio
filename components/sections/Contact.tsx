@@ -159,33 +159,36 @@ export default function Contact(): JSX.Element {
       {/* Subtle background color shift overlay — signals narrative end */}
       <div className="contact-bg-overlay pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-b from-transparent via-indigo-950/15 to-indigo-950/25" />
 
-      <div className="relative z-10 mx-auto max-w-3xl space-y-6 text-center">
-        <h2 className="contact-heading text-3xl font-semibold text-slate-50 sm:text-4xl md:text-5xl">
-          Let&rsquo;s work together.
-        </h2>
-        <p className="contact-subtext text-base text-slate-300 sm:text-lg">
-          Have a project in mind? Let&rsquo;s build something amazing together.
-        </p>
+      <div className="relative z-10 mx-auto max-w-3xl">
+        {/* ── Contact card ── */}
+        <div className="contact-card rounded-3xl border border-white/10 bg-white/[0.04] px-8 py-14 text-center backdrop-blur-sm sm:px-14 sm:py-20">
+          <h2 className="contact-heading text-3xl font-semibold text-slate-50 sm:text-4xl md:text-5xl">
+            Let&rsquo;s work together.
+          </h2>
+          <p className="contact-subtext mx-auto mt-5 max-w-md text-base text-slate-300 sm:text-lg">
+            Have a project in mind? Let&rsquo;s build something amazing together.
+          </p>
 
-        {/* ── Email action buttons ── */}
-        <div className="contact-email flex flex-col items-center justify-center gap-4 pt-2 sm:flex-row">
-          <a
-            className="contact-send-btn inline-flex items-center justify-center rounded-full bg-slate-50 px-7 py-3.5 text-sm font-semibold text-slate-900 shadow-lg transition hover:bg-white"
-            href={`mailto:${contactDetails.emailRaw}`}
-          >
-            Send an email
-          </a>
-          <button
-            type="button"
-            className="contact-copy-btn inline-flex items-center justify-center rounded-full border border-white/15 bg-transparent px-7 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-white/30 hover:text-white"
-            onClick={handleCopy}
-          >
-            {copied ? "Copied!" : "Copy email address"}
-          </button>
+          {/* ── Email action buttons ── */}
+          <div className="contact-email mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a
+              className="contact-send-btn inline-flex items-center justify-center rounded-full bg-slate-50 px-7 py-3.5 text-sm font-semibold text-slate-900 shadow-lg transition hover:bg-white"
+              href={`mailto:${contactDetails.emailRaw}`}
+            >
+              Send an email
+            </a>
+            <button
+              type="button"
+              className="contact-copy-btn inline-flex items-center justify-center rounded-full border border-white/15 bg-transparent px-7 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-white/30 hover:text-white"
+              onClick={handleCopy}
+            >
+              {copied ? "Copied!" : "Copy email address"}
+            </button>
+          </div>
         </div>
 
-        {/* Social links — mirror the hero socials for narrative symmetry */}
-        <div className="flex justify-center gap-3 pt-2">
+        {/* Social links — below the card */}
+        <div className="mt-6 flex justify-center gap-3">
           {heroContent.socials
             .filter((social) => social.label !== "Email")
             .map((social) => (

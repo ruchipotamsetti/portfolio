@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback } from "react";
 import type { JSX } from "react";
 import { usePrefersReducedMotion } from "@hooks/usePrefersReducedMotion";
@@ -62,7 +63,20 @@ export default function Skills(): JSX.Element {
   const skillsRef = useScrollTrigger({ callback: setupSkillsScroll, deps: [prefersReducedMotion] });
 
   return (
-    <section id="skills" ref={skillsRef} className="relative pb-16 pt-12 md:pb-32 md:pt-24">
+    <section id="skills" ref={skillsRef} className="relative overflow-hidden pb-16 pt-12 md:pb-32 md:pt-24">
+      {/* Peeking character — right edge */}
+      <div className="pointer-events-none absolute right-0 top-1/4 z-10 hidden w-28 sm:block md:w-36 lg:w-44">
+        {/* Soft glow backdrop */}
+        <div className="skills-peeking-glow absolute inset-[-30%] rounded-full" />
+        <Image
+          src="/character/peeking.png"
+          alt="Peeking character"
+          width={256}
+          height={400}
+          className="skills-peeking-char relative z-[1] object-contain"
+          loading="lazy"
+        />
+      </div>
       <div className="mx-auto flex max-w-5xl flex-col gap-6 md:gap-10">
         {/* ── Section header ── */}
         <div className="skills-heading will-change-transform-opacity max-w-3xl text-left">

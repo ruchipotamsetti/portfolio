@@ -61,7 +61,6 @@ export const heroContent: HeroContent = {
     "/character/explaining_code.png",
     "/character/in_the_zone.png",
     "/character/new_idea-removebg-preview.png",
-    "/character/peeking.png",
     "/character/thinking_2.png",
     "/character/video_call-removebg-preview.png",
     "/character/waving-removebg-preview.png",

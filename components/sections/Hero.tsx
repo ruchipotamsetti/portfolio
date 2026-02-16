@@ -46,7 +46,7 @@ const DOODLE_CONFIG = [
     wrapperClass:
       "doodle-char doodle-char--main absolute inset-[12%] z-10 flex items-center justify-center",
     imageClass: "doodle-img relative h-full w-full animate-doodle-float-1",
-    bubbleClass: "doodle-bubble absolute inset-[-10%] rounded-[42%]",
+    bubbleClass: "doodle-bubble absolute inset-[-10%] rounded-full",
     rotation: 0,
   },
   {

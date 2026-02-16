@@ -44,19 +44,31 @@ export default function CustomCursor(): JSX.Element {
     /* ── Interactive hover detection via event delegation ── */
     const INTERACTIVE_SELECTOR = "a, button, [role='button'], input, textarea, select";
 
+    let hoveredEl: HTMLElement | null = null;
+
     const handlePointerOver = (e: PointerEvent) => {
       const target = e.target as HTMLElement;
-      if (target.closest(INTERACTIVE_SELECTOR)) {
+      const interactive = target.closest(INTERACTIVE_SELECTOR) as HTMLElement | null;
+      if (interactive) {
+        hoveredEl = interactive;
+        /* Hide the dot, expand the ring as a highlight around the element */
         gsap.to(dot, {
-          scale: 2.5,
-          backgroundColor: "var(--nav-hover-color)",
-          duration: 0.25,
+          scale: 0,
+          opacity: 0,
+          duration: 0.2,
           overwrite: "auto",
         });
         gsap.to(ring, {
-          scale: 1.4,
+          scale: 1.8,
           borderColor: "var(--nav-hover-color)",
-          opacity: 0.5,
+          borderWidth: "2px",
+          opacity: 0.6,
+          duration: 0.25,
+          overwrite: "auto",
+        });
+        /* Lift the button slightly */
+        gsap.to(interactive, {
+          scale: 1.05,
           duration: 0.25,
           overwrite: "auto",
         });
@@ -65,20 +77,33 @@ export default function CustomCursor(): JSX.Element {
 
     const handlePointerOut = (e: PointerEvent) => {
       const target = e.target as HTMLElement;
-      if (target.closest(INTERACTIVE_SELECTOR)) {
+      const interactive = target.closest(INTERACTIVE_SELECTOR) as HTMLElement | null;
+      if (interactive || hoveredEl) {
+        const el = interactive || hoveredEl;
+        /* Restore dot and ring */
         gsap.to(dot, {
           scale: 1,
-          backgroundColor: "#e2e8f0",
-          duration: 0.25,
+          opacity: 1,
+          duration: 0.2,
           overwrite: "auto",
         });
         gsap.to(ring, {
           scale: 1,
           borderColor: "rgba(255,255,255,0.2)",
+          borderWidth: "1.5px",
           opacity: 1,
           duration: 0.25,
           overwrite: "auto",
         });
+        /* Reset button scale */
+        if (el) {
+          gsap.to(el, {
+            scale: 1,
+            duration: 0.25,
+            overwrite: "auto",
+          });
+        }
+        hoveredEl = null;
       }
     };
 
