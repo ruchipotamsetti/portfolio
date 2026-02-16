@@ -49,7 +49,7 @@ export interface ContactDetails {
  */
 export const heroContent: HeroContent = {
   headline: "Ruchita Potamsetti",
-  quote: "Building intelligent systems that make technology more human",
+  quote: "I like hard problems, clean solutions, and the occasional rabbit hole.",
   subheading: "Software Development Intern at the University of Florida",
   characters: [
     "/character/coding.png",

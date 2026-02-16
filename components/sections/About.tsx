@@ -8,7 +8,7 @@ import { useScrollTrigger, type ScrollTriggerSetup } from "@hooks/useScrollTrigg
 
 /** Bio text — preserved exactly from previous implementation. */
 const BIO_TEXT =
-  "Ruchita builds products that make intelligent systems approachable. From conversational care triage to agentic research pipelines, she loves blending storytelling with technical depth to help teams see what\u2019s possible.";
+  "I'm the kind of engineer who gets genuinely curious about why something works, not just that it works. I like sitting at the edge of a problem long enough to understand it properly before jumping into solutions. I've worked across enough domains and tech stacks to know that the tools change,  the thinking doesn't.";
 
 /**
  * About narrates Ruchita's path and surfaces her professional experience timeline.
@@ -112,7 +112,7 @@ export default function About(): JSX.Element {
             About
           </p>
           <h2 className="mt-4 text-3xl font-semibold text-slate-50 sm:text-4xl">
-            Story-first engineer crafting human experiences
+            I build things. I break things. I figure out why. Repeat.
           </h2>
         </div>
 

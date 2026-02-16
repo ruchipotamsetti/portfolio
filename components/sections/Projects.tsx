@@ -137,8 +137,7 @@ export default function Projects(): JSX.Element {
             Building useful, human-centered tools
           </h2>
           <p className="mt-4 text-base text-slate-300">
-            Each project explores how intelligent systems can support people—from
-            triaging care to accelerating research discovery.
+            I build best when a problem genuinely bothers me. These are the projects where that was definitely the case.
           </p>
         </div>
 
