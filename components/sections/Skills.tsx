@@ -87,7 +87,7 @@ export default function Skills(): JSX.Element {
             Technical depth across the stack
           </h2>
           <p className="mt-4 text-base text-slate-300">
-            I have never met a layer of the stack I wasn't at least a little curious about. Frontend, backend, databases, infrastructure; I don't have a strong preference for where I work, just a strong preference for doing it well.
+            I have never met a layer of the stack I wasn&apos;t at least a little curious about. Frontend, backend, databases, infrastructure; I don&apos;t have a strong preference for where I work, just a strong preference for doing it well.
           </p>
         </div>
 
