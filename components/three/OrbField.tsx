@@ -44,6 +44,9 @@ export default function OrbField({ prefersReducedMotion }: OrbFieldProps): JSX.E
     waveAmplitude: 0,
   });
 
+  /* Phase accumulators for each orb's float animation — avoids jumps when speed changes */
+  const phases = useRef<number[]>(ORB_CONFIG.map((_, i) => i * 1.0));
+
   const registerOrb = useCallback(
     (index: number) => (mesh: Mesh | null) => {
       orbRefs.current[index] = mesh;
@@ -54,21 +57,23 @@ export default function OrbField({ prefersReducedMotion }: OrbFieldProps): JSX.E
     [basePositions],
   );
 
-  useFrame(({ clock }) => {
+  useFrame(({ clock }, delta) => {
     const { rotation, lift, glowIntensity, waveAmplitude } = scrollStore;
-    const elapsed = clock.getElapsedTime();
 
-    /* ── Smooth all store values with heavy damping ── */
-    const damping = 0.03; // lower = smoother (3% blend per frame)
-    smooth.current.rotation = MathUtils.lerp(smooth.current.rotation, rotation, damping);
-    smooth.current.lift = MathUtils.lerp(smooth.current.lift, lift, damping);
-    smooth.current.glowIntensity = MathUtils.lerp(smooth.current.glowIntensity, glowIntensity, damping);
-    smooth.current.waveAmplitude = MathUtils.lerp(smooth.current.waveAmplitude, waveAmplitude, damping);
+    /* Clamp delta to avoid huge jumps when tab is backgrounded */
+    const dt = Math.min(delta, 0.1);
+
+    /* ── Smooth all store values with frame-rate-independent damping ── */
+    const smoothing = 1 - Math.pow(0.001, dt); // ~3% blend at 60fps, scales with dt
+    smooth.current.rotation = MathUtils.lerp(smooth.current.rotation, rotation, smoothing);
+    smooth.current.lift = MathUtils.lerp(smooth.current.lift, lift, smoothing);
+    smooth.current.glowIntensity = MathUtils.lerp(smooth.current.glowIntensity, glowIntensity, smoothing);
+    smooth.current.waveAmplitude = MathUtils.lerp(smooth.current.waveAmplitude, waveAmplitude, smoothing);
 
     const s = smooth.current;
 
     if (groupRef.current) {
-      groupRef.current.rotation.y = MathUtils.lerp(groupRef.current.rotation.y, s.rotation, 0.03);
+      groupRef.current.rotation.y = MathUtils.lerp(groupRef.current.rotation.y, s.rotation, smoothing);
     }
 
     orbRefs.current.forEach((mesh, index) => {
@@ -79,13 +84,18 @@ export default function OrbField({ prefersReducedMotion }: OrbFieldProps): JSX.E
       const [baseX, baseY, baseZ] = basePositions[index];
       const floatMagnitude = 0.18 + s.waveAmplitude * 0.4;
       const floatSpeed = 0.6 + s.waveAmplitude * 0.4;
-      const float = prefersReducedMotion ? 0 : Math.sin(elapsed * floatSpeed + index) * floatMagnitude;
+
+      /* Accumulate phase instead of using elapsed * speed — prevents jumps */
+      phases.current[index] += dt * floatSpeed;
+      const float = prefersReducedMotion ? 0 : Math.sin(phases.current[index]) * floatMagnitude;
       const liftOffset = prefersReducedMotion ? 0 : s.lift * (index % 2 === 0 ? 1 : -1);
 
-      mesh.position.x = MathUtils.lerp(mesh.position.x, baseX, 0.05);
-      mesh.position.z = MathUtils.lerp(mesh.position.z, baseZ, 0.05);
-      mesh.position.y = MathUtils.lerp(mesh.position.y, baseY + float + liftOffset, 0.05);
-      mesh.rotation.y += prefersReducedMotion ? 0.0015 : 0.0045 + s.waveAmplitude * 0.005;
+      /* Apply base position with smoothing, then add float directly */
+      const posSmoothing = 1 - Math.pow(0.0001, dt);
+      mesh.position.x = MathUtils.lerp(mesh.position.x, baseX, posSmoothing);
+      mesh.position.z = MathUtils.lerp(mesh.position.z, baseZ, posSmoothing);
+      mesh.position.y = MathUtils.lerp(mesh.position.y, baseY + liftOffset, posSmoothing) + float;
+      mesh.rotation.y += (prefersReducedMotion ? 0.0015 : 0.0045 + s.waveAmplitude * 0.005) * (dt * 60);
 
       const material = mesh.material as MeshStandardMaterial;
       material.emissiveIntensity = MathUtils.lerp(
