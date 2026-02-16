@@ -372,7 +372,7 @@ export default function Hero(): JSX.Element {
                       fill
                       sizes="(min-width: 1024px) 22rem, 18rem"
                       className="doodle-fade-out object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.15)]"
-                      loading="lazy"
+                      unoptimized
                     />
                   )}
 
@@ -386,7 +386,7 @@ export default function Hero(): JSX.Element {
                       isTransitioning ? "doodle-fade-in" : ""
                     }`}
                     priority={slotIndex === 0}
-                    loading={slotIndex === 0 ? "eager" : "lazy"}
+                    unoptimized
                   />
                 </div>
               </div>
