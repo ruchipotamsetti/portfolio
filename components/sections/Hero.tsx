@@ -350,7 +350,7 @@ export default function Hero(): JSX.Element {
         </div>
 
         {/* Doodle collage column */}
-        <div className="doodle-showcase relative mx-auto aspect-square w-64 sm:w-72 md:w-80 lg:w-[22rem]">
+        <div className="doodle-showcase relative mx-auto aspect-square w-52 sm:w-72 md:w-80 lg:w-[22rem]">
           {/* Soft glow disc behind the collage */}
           <div className="doodle-glow pointer-events-none absolute inset-[-15%] rounded-full opacity-40 blur-3xl" />
 

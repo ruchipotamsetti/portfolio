@@ -104,7 +104,7 @@ export default function About(): JSX.Element {
   const aboutRef = useScrollTrigger({ callback: setupAboutScroll, deps: [prefersReducedMotion] });
 
   return (
-    <section id="about" ref={aboutRef} className="relative pb-16 pt-12 md:pb-32 md:pt-24">
+    <section id="about" ref={aboutRef} className="relative px-4 pb-16 pt-12 sm:px-6 md:pb-32 md:pt-24">
       <div className="mx-auto flex max-w-5xl flex-col gap-6 md:gap-12">
         {/* ── Section header ── */}
         <div className="about-heading will-change-transform-opacity max-w-3xl text-left">

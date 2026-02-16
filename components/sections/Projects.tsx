@@ -126,7 +126,7 @@ export default function Projects(): JSX.Element {
   });
 
   return (
-    <section id="projects" ref={projectsRef} className="relative pb-16 pt-12 md:pb-32 md:pt-24">
+    <section id="projects" ref={projectsRef} className="relative px-4 pb-16 pt-12 sm:px-6 md:pb-32 md:pt-24">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 md:gap-10">
         {/* ── Section header ── */}
         <div className="project-heading will-change-transform-opacity max-w-3xl text-left">

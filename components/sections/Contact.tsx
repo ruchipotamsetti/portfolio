@@ -152,7 +152,7 @@ export default function Contact(): JSX.Element {
   });
 
   return (
-    <section id="contact" ref={contactRef} className="relative pb-12 pt-12 md:pb-24 md:pt-24">
+    <section id="contact" ref={contactRef} className="relative px-4 pb-12 pt-12 sm:px-6 md:pb-24 md:pt-24">
       {/* ── Horizontal wipe line — sweeps left→right at the top of Contact ── */}
       <div className="contact-wipe pointer-events-none absolute left-0 right-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-transparent via-[var(--nav-hover-color)] to-transparent" />
 
@@ -161,7 +161,7 @@ export default function Contact(): JSX.Element {
 
       <div className="relative z-10 mx-auto max-w-3xl">
         {/* ── Contact card ── */}
-        <div className="contact-card rounded-3xl border border-white/10 bg-white/[0.04] px-8 py-14 text-center backdrop-blur-sm sm:px-14 sm:py-20">
+        <div className="contact-card rounded-3xl border border-white/10 bg-white/[0.04] px-5 py-10 text-center backdrop-blur-sm sm:px-14 sm:py-20">
           <h2 className="contact-heading text-3xl font-semibold text-slate-50 sm:text-4xl md:text-5xl">
             Let&rsquo;s work together.
           </h2>

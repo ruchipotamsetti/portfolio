@@ -63,7 +63,7 @@ export default function Skills(): JSX.Element {
   const skillsRef = useScrollTrigger({ callback: setupSkillsScroll, deps: [prefersReducedMotion] });
 
   return (
-    <section id="skills" ref={skillsRef} className="relative overflow-hidden pb-16 pt-12 md:pb-32 md:pt-24">
+    <section id="skills" ref={skillsRef} className="relative overflow-hidden px-4 pb-16 pt-12 sm:px-6 md:pb-32 md:pt-24">
       {/* Peeking character — right edge */}
       <div className="pointer-events-none absolute right-0 top-1/4 z-10 hidden w-28 sm:block md:w-36 lg:w-44">
         {/* Soft glow backdrop */}
