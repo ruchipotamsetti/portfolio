@@ -125,15 +125,16 @@ export default function About(): JSX.Element {
           ))}
         </p>
 
-        {/* ── Horizontal milestone timeline ── */}
+        {/* ── Timeline — vertical centered (mobile) / horizontal (desktop) ── */}
         <div className="about-timeline relative">
-          {/* Connecting line */}
-          <div className="absolute left-0 top-[7px] hidden h-px w-full bg-white/10 md:block" />
-          <div className="flex flex-col gap-6 md:flex-row md:gap-0 md:justify-between">
+          {/* Connecting line — vertical on mobile, horizontal on desktop */}
+          <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-white/10 md:left-0 md:top-[7px] md:h-px md:w-full md:translate-x-0" />
+
+          <div className="flex flex-col items-center gap-8 md:flex-row md:gap-0 md:justify-between">
             {experienceEntries.map((entry) => (
               <div
                 key={`${entry.role}-${entry.period}`}
-                className="about-milestone relative flex flex-col items-start md:items-center md:px-2"
+                className="about-milestone relative flex flex-col items-center md:px-2"
               >
                 {/* Dot */}
                 <div className="relative z-10 mb-2 h-3.5 w-3.5 rounded-full border-2 border-[var(--nav-hover-color)] bg-slate-950" />
