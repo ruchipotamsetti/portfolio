@@ -288,23 +288,23 @@ export default function Hero(): JSX.Element {
     <section
       id="hero"
       ref={heroRef}
-      className="relative flex min-h-screen items-center justify-center overflow-hidden px-6"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 sm:px-6"
     >
       {/* Radial gradient backdrop */}
       <div className="hero-background pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(96,165,250,0.32),transparent_60%),radial-gradient(circle_at_80%_30%,rgba(147,197,253,0.14),transparent_70%)] blur-3xl" />
 
       {/* Main content wrapper — target for exit animation */}
-      <div className="hero-content will-change-transform-opacity relative z-10 grid w-full max-w-6xl items-center gap-8 lg:gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+      <div className="hero-content will-change-transform-opacity relative z-10 grid w-full max-w-6xl items-center gap-6 sm:gap-8 lg:gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         {/* Copy column */}
         <div className="space-y-6 text-left md:space-y-8">
-          <p className="hero-subheading text-sm font-semibold uppercase tracking-[0.15em] text-slate-300/80 sm:tracking-[0.3em]">
+          <p className="hero-subheading text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-slate-300/80 sm:text-sm sm:tracking-[0.3em]">
             {heroContent.subheading}
           </p>
 
           {/* Character-by-character heading — words are grouped to prevent mid-word wrapping */}
-          <h1 className="text-4xl font-semibold text-slate-50 sm:text-5xl md:text-6xl">
+          <h1 className="text-3xl font-semibold text-slate-50 sm:text-5xl md:text-6xl">
             {heroContent.headline.split(" ").map((word, wi, words) => (
-              <span key={wi} className="inline-flex whitespace-nowrap">
+              <span key={wi} className="inline-flex">
                 {word.split("").map((char, ci) => (
                   <span key={ci} className="inline-block overflow-hidden">
                     <span className="hero-char inline-block">{char}</span>
@@ -315,7 +315,7 @@ export default function Hero(): JSX.Element {
             ))}
           </h1>
 
-          <p className="hero-quote text-lg text-slate-200/90 sm:text-xl">
+          <p className="hero-quote text-base text-slate-200/90 sm:text-xl">
             &ldquo;{heroContent.quote}&rdquo;
           </p>
 
@@ -350,7 +350,7 @@ export default function Hero(): JSX.Element {
         </div>
 
         {/* Doodle collage column */}
-        <div className="doodle-showcase relative mx-auto aspect-square w-52 sm:w-72 md:w-80 lg:w-[22rem]">
+        <div className="doodle-showcase relative mx-auto mt-8 aspect-square w-52 sm:mt-0 sm:w-72 md:w-80 lg:w-[22rem]">
           {/* Soft glow disc behind the collage */}
           <div className="doodle-glow pointer-events-none absolute inset-[-15%] rounded-full opacity-40 blur-3xl" />
 

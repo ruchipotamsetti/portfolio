@@ -150,7 +150,7 @@ export const projectsData: ProjectSummary[] = [
   {
     title: "Portfolio",
     description: "A single page application that shows my skills and projects.",
-    tools: ["Next.js", "Material UI", "Vercel"],
+    tools: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Three.js", "Vercel"],
     image: "/portfolio.png",
     github: "https://github.com/ruchipotamsetti/portfolio",
     live: "https://ruchitapotamsetti.vercel.app/",

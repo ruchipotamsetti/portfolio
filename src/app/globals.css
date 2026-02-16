@@ -228,10 +228,7 @@ body{
   min-height: 100%;
   border-radius: 9999px;
   max-width: 42rem;
-  /* padding: 12px 32px; */
-  display: flex;
   justify-content: center;
-  /* font-family: "Space Grotesk"; */
   color: var(--nav-base-color);
   background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
   backdrop-filter: blur(18px);
@@ -281,27 +278,12 @@ body{
    .header{
     top: 0px;
   }
-  .header-content{
-    display: none;
-  }
-  #mode-menu{
-    display: none;
-  }
 }
 
 @media screen and (min-width: 768px) {
   .header{
     display: flex;
     justify-content: center;
-  }
-  .header-small{
-    display: none;
-  }
-  #small-menu{
-    display: none;
-  }
-  #small-mode-menu{
-    display: none;
   }
 }
 

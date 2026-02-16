@@ -137,72 +137,70 @@ export default function Header(): JSX.Element {
 
   return (
     <header className="header px-4">
-      <div className="header-content flex items-center justify-between px-5 py-3">
-        {/* ── Desktop nav ── */}
-        <div className="hidden w-full items-center justify-between md:flex" style={{ color: "var(--nav-base-color)" }}>
-          {/* Live clock — left side */}
-          {clock && (
-            <div className="flex items-center gap-2 pl-2 text-xs font-medium tabular-nums opacity-70">
-              <span>{clock.time}</span>
-              <span className="opacity-50">{clock.label}</span>
-            </div>
-          )}
+      {/* ── Desktop nav (inside pill) ── */}
+      <div className="header-content hidden items-center justify-between px-5 py-3 md:flex" style={{ color: "var(--nav-base-color)" }}>
+        {/* Live clock — left side */}
+        {clock && (
+          <div className="flex items-center gap-2 pl-2 text-xs font-medium tabular-nums opacity-70">
+            <span>{clock.time}</span>
+            <span className="opacity-50">{clock.label}</span>
+          </div>
+        )}
 
-          {/* Nav links — center */}
-          <nav className="flex items-center gap-2">
-            {NAVIGATION_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className="nav-link rounded-md px-4 py-2 text-sm font-medium transition-transform duration-200 hover:-translate-y-0.5"
-                onClick={() => handleScroll(item.id)}
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
+        {/* Nav links — center */}
+        <nav className="flex items-center gap-2">
+          {NAVIGATION_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="nav-link rounded-md px-4 py-2 text-sm font-medium transition-transform duration-200 hover:-translate-y-0.5"
+              onClick={() => handleScroll(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
 
-          {/* Theme toggle — right side */}
-          <button
-            type="button"
-            className="flex items-center justify-center rounded-md border border-transparent p-2 transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--nav-hover-color)]"
-            onClick={toggleTheme}
-            aria-label={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            {mode === "dark" ? sunIcon : moonIcon}
-          </button>
-        </div>
+        {/* Theme toggle — right side */}
+        <button
+          type="button"
+          className="flex items-center justify-center rounded-md border border-transparent p-2 transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--nav-hover-color)]"
+          onClick={toggleTheme}
+          aria-label={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+        >
+          {mode === "dark" ? sunIcon : moonIcon}
+        </button>
+      </div>
 
-        {/* ── Mobile nav ── */}
-        <div className="flex w-full items-center justify-between md:hidden" style={{ color: "var(--nav-base-color)" }}>
-          <button
-            type="button"
-            className="rounded-md p-2"
-            onClick={toggleMobileMenu}
-            aria-label="Toggle navigation menu"
-          >
-            <svg className={iconClasses} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
+      {/* ── Mobile nav (outside pill, always visible below md) ── */}
+      <div className="flex w-full items-center justify-between px-2 py-3 md:hidden" style={{ color: "var(--nav-base-color)" }}>
+        <button
+          type="button"
+          className="rounded-md p-2"
+          onClick={toggleMobileMenu}
+          aria-label="Toggle navigation menu"
+        >
+          <svg className={iconClasses} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
 
-          {/* Clock — center on mobile */}
-          {clock && (
-            <div className="flex items-center gap-1.5 text-xs font-medium tabular-nums opacity-70">
-              <span>{clock.time}</span>
-              <span className="opacity-50">{clock.label}</span>
-            </div>
-          )}
+        {/* Clock — center on mobile */}
+        {clock && (
+          <div className="flex items-center gap-1.5 text-xs font-medium tabular-nums opacity-70">
+            <span>{clock.time}</span>
+            <span className="opacity-50">{clock.label}</span>
+          </div>
+        )}
 
-          <button
-            type="button"
-            className="rounded-md p-2 transition-colors duration-200 hover:text-[var(--nav-hover-color)]"
-            onClick={toggleTheme}
-            aria-label={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            {mode === "dark" ? sunIcon : moonIcon}
-          </button>
-        </div>
+        <button
+          type="button"
+          className="rounded-md p-2 transition-colors duration-200 hover:text-[var(--nav-hover-color)]"
+          onClick={toggleTheme}
+          aria-label={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+        >
+          {mode === "dark" ? sunIcon : moonIcon}
+        </button>
       </div>
 
       {/* ── Mobile dropdown menu ── */}
