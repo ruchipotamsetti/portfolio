@@ -64,7 +64,7 @@ export default function OrbField({ prefersReducedMotion }: OrbFieldProps): JSX.E
     const dt = Math.min(delta, 0.1);
 
     /* ── Smooth all store values with frame-rate-independent damping ── */
-    const smoothing = 1 - Math.pow(0.001, dt); // ~3% blend at 60fps, scales with dt
+    const smoothing = 1 - Math.pow(0.02, dt); // gentle ~6% blend at 60fps
     smooth.current.rotation = MathUtils.lerp(smooth.current.rotation, rotation, smoothing);
     smooth.current.lift = MathUtils.lerp(smooth.current.lift, lift, smoothing);
     smooth.current.glowIntensity = MathUtils.lerp(smooth.current.glowIntensity, glowIntensity, smoothing);
@@ -82,8 +82,8 @@ export default function OrbField({ prefersReducedMotion }: OrbFieldProps): JSX.E
       }
 
       const [baseX, baseY, baseZ] = basePositions[index];
-      const floatMagnitude = 0.18 + s.waveAmplitude * 0.4;
-      const floatSpeed = 0.6 + s.waveAmplitude * 0.4;
+      const floatMagnitude = 0.12 + s.waveAmplitude * 0.25;
+      const floatSpeed = 0.4 + s.waveAmplitude * 0.3;
 
       /* Accumulate phase instead of using elapsed * speed — prevents jumps */
       phases.current[index] += dt * floatSpeed;
@@ -91,11 +91,11 @@ export default function OrbField({ prefersReducedMotion }: OrbFieldProps): JSX.E
       const liftOffset = prefersReducedMotion ? 0 : s.lift * (index % 2 === 0 ? 1 : -1);
 
       /* Apply base position with smoothing, then add float directly */
-      const posSmoothing = 1 - Math.pow(0.0001, dt);
+      const posSmoothing = 1 - Math.pow(0.05, dt); // ~5% per frame at 60fps
       mesh.position.x = MathUtils.lerp(mesh.position.x, baseX, posSmoothing);
       mesh.position.z = MathUtils.lerp(mesh.position.z, baseZ, posSmoothing);
       mesh.position.y = MathUtils.lerp(mesh.position.y, baseY + liftOffset, posSmoothing) + float;
-      mesh.rotation.y += (prefersReducedMotion ? 0.0015 : 0.0045 + s.waveAmplitude * 0.005) * (dt * 60);
+      mesh.rotation.y += (prefersReducedMotion ? 0.001 : 0.003 + s.waveAmplitude * 0.003) * (dt * 60);
 
       const material = mesh.material as MeshStandardMaterial;
       material.emissiveIntensity = MathUtils.lerp(
