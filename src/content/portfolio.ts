@@ -125,12 +125,30 @@ export const experienceEntries: ExperienceEntry[] = [
  */
 export const projectsData: ProjectSummary[] = [
   {
+    title: "Bean Journal (In Progress)",
+    description:
+      "A full-stack coffee logging app where users track coffees they've tried and browse recipes to recreate drinks at home. Features custom design system with unique typography and color palette.",
+    tools: ["Next.js", "TypeScript", "Supabase", "Prisma", "Tailwind CSS"],
+    image: "/bean-journal.png",
+    github: "https://github.com/ruchipotamsetti/bean-journal",
+    live: "https://my-bean-journal.vercel.app/",
+  },
+  {
+    title: "Portfolio",
+    description: "A single page application that shows my skills and projects.",
+    tools: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Three.js", "Vercel"],
+    image: "/portfolio.png",
+    github: "https://github.com/ruchipotamsetti/portfolio",
+    live: "https://ruchitapotamsetti.vercel.app/",
+  },
+  {
     title: "MediConnect",
     description:
       "An AI triage platform with Eva, a conversational agent that mimics real nurse assessments using voice input and Gemini API. Features a Smart Queue for real-time doctor-patient matching.",
     tools: ["React", "Gemini API", "Speech Recognition"],
     image: "/mediconnect.jpg",
     github: "https://github.com/ruchipotamsetti/MediConnect",
+    live:"https://gator-quad.vercel.app/",
   },
   {
     title: "Expensio",
@@ -146,14 +164,6 @@ export const projectsData: ProjectSummary[] = [
     tools: ["React", "Chakra", "Golang", "MongoDB", "Tanstack Query"],
     image: "/todo2.png",
     github: "https://github.com/ruchipotamsetti/Todo",
-  },
-  {
-    title: "Portfolio",
-    description: "A single page application that shows my skills and projects.",
-    tools: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Three.js", "Vercel"],
-    image: "/portfolio.png",
-    github: "https://github.com/ruchipotamsetti/portfolio",
-    live: "https://ruchitapotamsetti.vercel.app/",
   },
   {
     title: "Multi-Tool Research Agent",
@@ -173,12 +183,14 @@ export const skillCategories: SkillCategory[] = [
   {
     label: "Frontend Development",
     items: [
-      { icon: "html", title: "HTML" },
-      { icon: "css", title: "CSS" },
-      { icon: "mui", title: "Material UI" },
-      { icon: "typescript", title: "TypeScript" },
       { icon: "nextjs", title: "Next.js" },
       { icon: "react", title: "React" },
+      { icon: "tailwind", title: "Tailwind CSS" },
+      { icon: "mui", title: "Material UI" },
+      { icon: "typescript", title: "TypeScript" },
+      { icon: "html", title: "HTML" },
+      { icon: "css", title: "CSS" },
+      
     ],
   },
   {
@@ -187,13 +199,22 @@ export const skillCategories: SkillCategory[] = [
       { icon: "cpp", title: "C++" },
       { icon: "python", title: "Python" },
       { icon: "java", title: "Java" },
+      { icon: "nodejs", title: "Node.js" },
+      { icon: "supabase", title: "Supabase" },
+      {icon: "prisma", title: "Prisma"},
       { icon: "postgres", title: "PostgreSQL" },
       { icon: "mongodb", title: "MongoDB" },
     ],
   },
   {
     label: "Cloud and DevOps",
-    items: [{ icon: "git", title: "Git" }],
+    items: [
+      { icon: "git", title: "Git" },
+      {icon: "cicd", title: "CI/CD"},
+      { icon: "docker", title: "Docker" },
+      { icon: "kubernetes", title: "Kubernetes" },
+      { icon: "aws", title: "AWS" },
+    ],
   },
   {
     label: "Tools and Technologies",
@@ -201,6 +222,8 @@ export const skillCategories: SkillCategory[] = [
       { icon: "vscode", title: "VS Code" },
       { icon: "vercel", title: "Vercel" },
       { icon: "vite", title: "Vite" },
+      { icon: "streamlit", title: "Streamlit" },
+      
     ],
   },
 ];

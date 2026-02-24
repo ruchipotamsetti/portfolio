@@ -7,7 +7,7 @@ import { skillCategories } from "@content/portfolio";
 import { usePrefersReducedMotion } from "@hooks/usePrefersReducedMotion";
 
 /* ── react-icons imports (tree-shaken per icon) ── */
-import { FaHtml5, FaCss3Alt, FaReact, FaPython, FaJava, FaGitAlt } from "react-icons/fa";
+import { FaHtml5, FaCss3Alt, FaReact, FaPython, FaJava, FaGitAlt, FaAws, FaDocker,FaNode } from "react-icons/fa";
 import {
   SiTypescript,
   SiNextdotjs,
@@ -17,10 +17,13 @@ import {
   SiMongodb,
   SiVercel,
   SiVite,
+  SiPrisma,
+  SiStreamlit,
 } from "react-icons/si";
-import { VscCode } from "react-icons/vsc";
 import { HiCode } from "react-icons/hi";
-
+import { AiOutlineKubernetes } from "react-icons/ai";
+import { VscVscode } from "react-icons/vsc";
+import { RiSupabaseFill, RiTailwindCssFill } from "react-icons/ri";
 /**
  * Icon map — maps the `icon` key from portfolio.ts to a react-icons component.
  * To add a new skill, just add a new entry here and in portfolio.ts.
@@ -38,9 +41,17 @@ const SKILL_ICONS: Record<string, ComponentType<{ className?: string }>> = {
   postgres: SiPostgresql,
   mongodb: SiMongodb,
   git: FaGitAlt,
-  vscode: VscCode,
   vercel: SiVercel,
   vite: SiVite,
+  aws: FaAws,
+  kubernetes: AiOutlineKubernetes,
+  docker: FaDocker,
+  vscode: VscVscode,
+  supabase: RiSupabaseFill,
+  nodejs: FaNode,
+  prisma: SiPrisma,
+  streamlit: SiStreamlit,
+  tailwind: RiTailwindCssFill,
 };
 
 /** Category accent colors. */
