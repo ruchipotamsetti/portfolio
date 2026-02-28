@@ -8,6 +8,7 @@ import Header from "@components/layout/Header";
 import Footer from "@components/layout/Footer";
 import PointerTracker from "@components/ui/PointerTracker";
 import LazyCustomCursor from "@components/ui/LazyCustomCursor";
+import { Analytics } from "@vercel/analytics/next"
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <Header />
           <LazyCustomCursor />
           {children}
+          <Analytics />
           <Footer />
         </SmoothScroller>
       </body>
