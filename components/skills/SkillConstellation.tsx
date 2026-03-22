@@ -19,11 +19,13 @@ import {
   SiVite,
   SiPrisma,
   SiStreamlit,
+  SiApachekafka
 } from "react-icons/si";
 import { HiCode } from "react-icons/hi";
 import { AiOutlineKubernetes } from "react-icons/ai";
 import { VscVscode } from "react-icons/vsc";
 import { RiSupabaseFill, RiTailwindCssFill } from "react-icons/ri";
+import { DiRedis } from "react-icons/di";
 /**
  * Icon map — maps the `icon` key from portfolio.ts to a react-icons component.
  * To add a new skill, just add a new entry here and in portfolio.ts.
@@ -52,6 +54,8 @@ const SKILL_ICONS: Record<string, ComponentType<{ className?: string }>> = {
   prisma: SiPrisma,
   streamlit: SiStreamlit,
   tailwind: RiTailwindCssFill,
+  kafka: SiApachekafka,
+  redis: DiRedis,
 };
 
 /** Category accent colors. */

@@ -125,6 +125,14 @@ export const experienceEntries: ExperienceEntry[] = [
  */
 export const projectsData: ProjectSummary[] = [
   {
+    title: "StreamRank",
+    description:
+      "A real-time movie recommendation engine that streams user click events through Apache Kafka, ranks personalized suggestions using collaborative filtering, and serves results from a Redis cache. Features a live Streamlit UI with genre filtering and per-user watch analytics.",
+    tools: ["Python", "Apache Kafka", "Redis", "scikit-learn", "Streamlit", "Docker"],
+    image: "/streamrank_demo.gif",
+    github: "https://github.com/ruchipotamsetti/StreamRank.git",
+  },
+  {
     title: "Bean Journal (In Progress)",
     description:
       "A full-stack coffee logging app where users track coffees they've tried and browse recipes to recreate drinks at home. Features custom design system with unique typography and color palette.",
@@ -204,6 +212,7 @@ export const skillCategories: SkillCategory[] = [
       {icon: "prisma", title: "Prisma"},
       { icon: "postgres", title: "PostgreSQL" },
       { icon: "mongodb", title: "MongoDB" },
+      { icon: "redis",     title: "Redis" },
     ],
   },
   {
@@ -212,6 +221,7 @@ export const skillCategories: SkillCategory[] = [
       { icon: "git", title: "Git" },
       {icon: "cicd", title: "CI/CD"},
       { icon: "docker", title: "Docker" },
+      { icon: "kafka",      title: "Apache Kafka" },
       { icon: "kubernetes", title: "Kubernetes" },
       { icon: "aws", title: "AWS" },
     ],
