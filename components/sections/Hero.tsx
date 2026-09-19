@@ -297,9 +297,9 @@ export default function Hero(): JSX.Element {
       <div className="hero-content will-change-transform-opacity relative z-10 grid w-full max-w-6xl items-center gap-6 sm:gap-8 lg:gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         {/* Copy column */}
         <div className="space-y-6 text-left md:space-y-8">
-          <p className="hero-subheading text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-slate-300/80 sm:text-sm sm:tracking-[0.3em]">
+          {/* <p className="hero-subheading text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-slate-300/80 sm:text-sm sm:tracking-[0.3em]">
             {heroContent.subheading}
-          </p>
+          </p> */}
 
           {/* Character-by-character heading — words are grouped to prevent mid-word wrapping */}
           <h1 className="text-3xl font-semibold text-slate-50 sm:text-5xl md:text-6xl">
