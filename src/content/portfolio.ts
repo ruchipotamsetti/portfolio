@@ -27,7 +27,7 @@ export interface SkillItem {
 
 export interface HeroContent {
   readonly headline: string;
-  readonly subheading: string;
+  // readonly subheading: string;
   readonly quote: string;
   readonly characters: readonly string[];
   readonly resume: string;
@@ -50,7 +50,7 @@ export interface ContactDetails {
 export const heroContent: HeroContent = {
   headline: "Ruchita Potamsetti",
   quote: "I like hard problems, clean solutions, and the occasional rabbit hole.",
-  subheading: "Software Development Intern at the University of Florida",
+  // subheading: "Software Development Intern at the University of Florida",
   characters: [
     "/character/coding.png",
     "/character/debugging.png",
@@ -81,7 +81,7 @@ export const experienceEntries: ExperienceEntry[] = [
   {
     role: "Software Development Intern",
     organization: "SunLab, University of Florida College of Medicine",
-    period: "January 2026 - Present",
+    period: "January 2026 - April 2026",
     bullets: [
       "Designed and implemented an interactive ROI (Region of Interest) selection module in the SAMI pipeline using Dash, enabling researchers to focus downstream analysis (pathways, biomarkers) on targeted spatial regions instead of full datasets.",
       "Improved exploratory analysis efficiency by introducing lasso-based spatial selection with dual visualization modes: Cluster View and Molecule Heatmap View, allowing users to isolate specific clusters or molecular intensity patterns with minimal manual effort.",
