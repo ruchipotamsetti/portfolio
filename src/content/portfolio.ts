@@ -79,7 +79,16 @@ export const heroContent: HeroContent = {
  */
 export const experienceEntries: ExperienceEntry[] = [
   {
-    role: "Software Development Intern",
+    role: "Software Engineer",
+    organization: "Intersect Healthcare Systems Inc.",
+    period: "July 2026 - Present",
+    bullets: [
+      "Built a FHIR R6 DeviceAssociation API (FastAPI, MongoDB) that links remote-monitoring devices to patients so readings are attributed correctly, with 4 endpoints, all 8 standard search parameters, and role-based access.",
+      "Built the repository’s first test suite (176 cases), which caught all 6 bugs injected in a mutation check.",
+    ],
+  },
+  {
+    role: "Software Engineer Intern",
     organization: "SunLab, University of Florida College of Medicine",
     period: "January 2026 - April 2026",
     bullets: [
@@ -88,7 +97,7 @@ export const experienceEntries: ExperienceEntry[] = [
     ],
   },
   {
-    role: "Software Developer - Student Assistant",
+    role: "Graduate Student Assistant",
     organization: "SunLab, University of Florida College of Medicine",
     period: "July 2025 - December 2025",
     bullets: [
