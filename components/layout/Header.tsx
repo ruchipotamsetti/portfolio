@@ -87,8 +87,21 @@ export default function Header(): JSX.Element {
     if (section) {
       section.scrollIntoView({ behavior: "smooth", block: "start" });
       window.history.pushState(null, "", `#${sectionId}`);
+    } else {
+      /* On a project page the sections live on the home page. */
+      window.location.href = `/#${sectionId}`;
     }
     setMobileMenuOpen(false);
+  }, []);
+
+  /* ── Arriving at /#section from another page: scroll there once the page has laid out ── */
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return undefined;
+    const timer = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ block: "start" });
+    }, 400);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const toggleTheme = useCallback(() => {

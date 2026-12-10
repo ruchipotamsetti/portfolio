@@ -758,3 +758,355 @@ body{
   0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.35); }
   50% { box-shadow: 0 0 0 8px rgba(124, 58, 237, 0); }
 }
+/* ══════════════════════════════════════════════════════════════════════
+   PROJECT WRITE-UPS (/projects/[slug])
+   One reading column. Colors come from the variables below so light mode
+   only has to swap the variables.
+   ══════════════════════════════════════════════════════════════════════ */
+.case-study {
+  --cs-heading: #f8fafc;
+  --cs-text: #cbd5e1;
+  --cs-muted: #94a3b8;
+  --cs-border: rgba(255, 255, 255, 0.1);
+  --cs-surface: rgba(15, 23, 42, 0.55);
+  --cs-accent: var(--nav-hover-color);
+  color: var(--cs-text);
+}
+
+[data-theme="light"] .case-study {
+  --cs-heading: #1e1035;
+  --cs-text: #271845;
+  --cs-muted: #5b4a7a;
+  --cs-border: rgba(124, 58, 237, 0.14);
+  --cs-surface: rgba(250, 248, 255, 0.85);
+}
+
+.cs-back {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cs-accent);
+}
+.cs-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.cs-area {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--cs-accent);
+}
+
+.cs-title {
+  margin-top: 0.25rem;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  line-height: 1.05;
+  font-weight: 600;
+  color: var(--cs-heading);
+}
+
+.cs-summary {
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--cs-text);
+}
+
+.cs-facts {
+  margin-top: 2rem;
+  display: grid;
+  gap: 0.9rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  border-top: 1px solid var(--cs-border);
+  padding-top: 1.25rem;
+}
+.cs-facts dt { font-size: 0.8rem; color: var(--cs-muted); }
+.cs-facts dd { margin-top: 0.15rem; font-size: 0.95rem; color: var(--cs-heading); }
+
+.cs-button {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid var(--cs-border);
+  padding: 0.6rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cs-heading);
+  transition: border-color 150ms ease, color 150ms ease;
+}
+.cs-button:hover { border-color: var(--cs-accent); color: var(--cs-accent); }
+
+.cs-media {
+  margin-top: 2.5rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--cs-border);
+  background: var(--cs-surface);
+}
+
+.cs-toc {
+  margin-top: 2.5rem;
+  border-left: 2px solid var(--cs-accent);
+  padding-left: 1rem;
+}
+.cs-toc p { font-size: 0.85rem; color: var(--cs-muted); }
+.cs-toc ul { margin-top: 0.5rem; display: grid; gap: 0.35rem; }
+.cs-toc a { font-size: 0.95rem; color: var(--cs-heading); }
+.cs-toc a:hover { color: var(--cs-accent); }
+
+.cs-section { margin-top: 3.5rem; scroll-margin-top: 6rem; }
+.cs-section h2 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--cs-heading);
+}
+.cs-section > * + * { margin-top: 1.1rem; }
+
+.cs-p, .cs-list li, .cs-steps li { font-size: 1.0625rem; line-height: 1.75; }
+
+.cs-list { padding-left: 1.25rem; list-style: disc; }
+.cs-list li::marker { color: var(--cs-accent); }
+.cs-list li + li { margin-top: 0.5rem; }
+
+.cs-steps { counter-reset: cs-step; display: grid; gap: 1rem; }
+.cs-steps li {
+  counter-increment: cs-step;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.cs-steps li::before {
+  content: counter(cs-step);
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--cs-accent);
+  color: var(--cs-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.cs-code-inline {
+  border-radius: 0.3rem;
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  padding: 0.05rem 0.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  color: var(--cs-heading);
+}
+
+.cs-pre {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cs-border);
+  background: var(--cs-surface);
+  padding: 1rem 1.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--cs-heading);
+}
+
+/* Flow diagram: vertical on phones, a left-to-right chain on wider screens */
+.cs-flow { display: grid; gap: 1.25rem; }
+.cs-flow-node {
+  position: relative;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cs-border);
+  background: var(--cs-surface);
+  padding: 0.75rem 0.9rem;
+}
+.cs-flow-node + .cs-flow-node::before {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  top: -1.25rem;
+  height: 1.25rem;
+  border-left: 1px dashed var(--cs-accent);
+}
+.cs-flow-name { display: block; font-weight: 600; color: var(--cs-heading); font-size: 0.95rem; }
+.cs-flow-detail { display: block; margin-top: 0.2rem; font-size: 0.85rem; color: var(--cs-muted); }
+
+@media (min-width: 768px) {
+  .cs-flow { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1rem; }
+  .cs-flow-node + .cs-flow-node::before {
+    left: -1rem;
+    top: 50%;
+    width: 1rem;
+    height: 0;
+    border-left: 0;
+    border-top: 1px dashed var(--cs-accent);
+  }
+}
+
+.cs-decisions { display: grid; gap: 1.25rem; }
+.cs-decision {
+  border-left: 2px solid var(--cs-border);
+  padding-left: 1.1rem;
+}
+.cs-decision h3 { font-size: 1.15rem; font-weight: 600; color: var(--cs-heading); }
+.cs-decision p { margin-top: 0.45rem; font-size: 1rem; line-height: 1.7; }
+.cs-decision strong { color: var(--cs-heading); font-weight: 600; }
+
+.cs-table-wrap figcaption { margin-top: 0.6rem; font-size: 0.85rem; line-height: 1.55; color: var(--cs-muted); }
+.cs-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.cs-table th, .cs-table td {
+  border-bottom: 1px solid var(--cs-border);
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+.cs-table thead th { font-size: 0.8rem; font-weight: 600; color: var(--cs-muted); }
+.cs-table tbody th { font-weight: 500; color: var(--cs-heading); }
+.cs-table td { font-variant-numeric: tabular-nums; }
+
+.cs-end {
+  margin-top: 4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-top: 1px solid var(--cs-border);
+  padding-top: 1.5rem;
+}
+
+[data-theme="light"] .project-animate .project-writeup {
+  border-color: rgba(124, 58, 237, 0.35) !important;
+}
+
+/* ── Write-up slides view ── */
+.cs-view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--cs-border);
+  border-radius: 9999px;
+  padding: 0.2rem;
+}
+.cs-view-toggle button {
+  border-radius: 9999px;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cs-muted);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.cs-view-toggle button:hover { color: var(--cs-heading); }
+.cs-view-toggle button[aria-pressed="true"] {
+  background: var(--cs-accent);
+  color: #020617;
+}
+[data-theme="light"] .cs-view-toggle button[aria-pressed="true"] { color: #fafaff; }
+
+/* The deck is wider than the reading column, so tables and diagrams have room */
+.cs-deck {
+  position: relative;
+  left: 50%;
+  width: min(64rem, calc(100vw - 2rem));
+  transform: translateX(-50%);
+  margin-top: 2.5rem;
+  scroll-margin-top: 6rem;
+}
+
+.cs-deck-viewport {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid var(--cs-border);
+  background: var(--cs-surface);
+  padding: 1.5rem 1.25rem;
+  min-height: 24rem;
+}
+@media (min-width: 768px) {
+  .cs-deck-viewport {
+    padding: 2.5rem 3rem;
+    height: min(72vh, 44rem);
+    overflow-y: auto;
+  }
+}
+
+.cs-slide { animation: cs-slide-forward 260ms ease-out; }
+.cs-slide--back { animation-name: cs-slide-back; }
+@keyframes cs-slide-forward { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes cs-slide-back { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .cs-slide { animation: none; }
+}
+
+.cs-deck-contents { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cs-deck-contents button {
+  border-radius: 9999px;
+  border: 1px solid var(--cs-border);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.875rem;
+  color: var(--cs-heading);
+}
+.cs-deck-contents button:hover { border-color: var(--cs-accent); color: var(--cs-accent); }
+
+.cs-deck-controls {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cs-deck-controls button {
+  min-width: 6.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--cs-border);
+  padding: 0.6rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cs-heading);
+}
+.cs-deck-controls button:hover:not(:disabled) { border-color: var(--cs-accent); color: var(--cs-accent); }
+.cs-deck-controls button:disabled { opacity: 0.35; cursor: default; }
+
+.cs-deck-count { text-align: center; font-size: 0.85rem; color: var(--cs-muted); font-variant-numeric: tabular-nums; }
+.cs-deck-current { display: block; margin-top: 0.1rem; font-size: 0.95rem; color: var(--cs-heading); }
+
+.cs-deck-dots { margin-top: 0.75rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.15rem; }
+.cs-deck-dots button {
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.cs-deck-dots button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--cs-border);
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+.cs-deck-dots button:hover::after { background: var(--cs-muted); }
+.cs-deck-dots button[aria-current="true"]::after { background: var(--cs-accent); transform: scale(1.3); }
+
+.cs-deck-hint { margin-top: 0.5rem; text-align: center; font-size: 0.8rem; color: var(--cs-muted); }
+
+.cs-view-toggle button:focus-visible,
+.cs-deck-controls button:focus-visible,
+.cs-deck-dots button:focus-visible,
+.cs-deck-contents button:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+
+/* Fade at the bottom of a slide that has more to scroll */
+.cs-deck-more {
+  pointer-events: none;
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: 1px;
+  height: 5rem;
+  border-radius: 0 0 1.25rem 1.25rem;
+  background: linear-gradient(to bottom, transparent, var(--bg-primary) 85%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.6rem;
+}
+.cs-deck-more span { font-size: 0.8rem; font-weight: 600; color: var(--cs-muted); }

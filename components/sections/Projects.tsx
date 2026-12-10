@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useRef } from "react";
 import type { JSX } from "react";
 import { otherWork, projectsData } from "@content/portfolio";
@@ -240,7 +241,15 @@ export default function Projects(): JSX.Element {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-auto flex items-center gap-3">
+                  <div className="mt-auto flex flex-wrap items-center gap-3">
+                    {project.writeup ? (
+                      <Link
+                        href={`/projects/${project.writeup}`}
+                        className="project-writeup rounded-full border border-white/20 px-4 py-1.5 text-xs font-semibold text-slate-100 transition hover:border-[var(--nav-hover-color)] hover:text-[var(--nav-hover-color)]"
+                      >
+                        Read the write-up
+                      </Link>
+                    ) : null}
                     {project.github ? (
                       <a
                         href={project.github}

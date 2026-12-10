@@ -22,6 +22,8 @@ export interface ProjectSummary {
   readonly doodle?: string;
   readonly github?: string;
   readonly live?: string;
+  /** Slug of the write-up at /projects/[slug], if there is one. */
+  readonly writeup?: string;
 }
 
 export interface OtherWorkItem {
@@ -190,6 +192,7 @@ export const projectsData: ProjectSummary[] = [
     tools: ["Python", "Apache Kafka", "Redis", "scikit-learn", "Docker"],
     image: "/streamrank_demo.gif",
     github: "https://github.com/ruchipotamsetti/StreamRank",
+    writeup: "streamrank",
   },
   {
     title: "JobYoink",
@@ -205,6 +208,7 @@ export const projectsData: ProjectSummary[] = [
     tools: ["JavaScript", "Chrome Extension", "Manifest V3", "HTML", "CSS"],
     image: "/jobyoink.webp",
     github: "https://github.com/ruchipotamsetti/jobyoink",
+    writeup: "jobyoink",
   },
   {
     title: "DeviceAssociation API",
