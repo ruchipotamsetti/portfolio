@@ -2,6 +2,7 @@
 
 import type { JSX } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const NAVIGATION_ITEMS: Array<{ readonly id: string; readonly label: string }> = [
   { id: "hero", label: "Home" },
@@ -94,7 +95,10 @@ export default function Header(): JSX.Element {
     setMobileMenuOpen(false);
   }, []);
 
-  /* ── Arriving at /#section from another page: scroll there once the page has laid out ── */
+  /* ── Arriving at /#section from another page: scroll there once the page has laid out ──
+     Runs on every route change, not just the first load, because client-side links
+     (like "Back to all projects") keep this header mounted. */
+  const pathname = usePathname();
   useEffect(() => {
     const id = window.location.hash.slice(1);
     if (!id) return undefined;
@@ -102,7 +106,7 @@ export default function Header(): JSX.Element {
       document.getElementById(id)?.scrollIntoView({ block: "start" });
     }, 400);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [pathname]);
 
   const toggleTheme = useCallback(() => {
     setMode((prev) => (prev === "dark" ? "light" : "dark"));
