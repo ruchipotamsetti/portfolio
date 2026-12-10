@@ -142,6 +142,14 @@ export const projectsData: ProjectSummary[] = [
     github: "https://github.com/ruchipotamsetti/StreamRank.git",
   },
   {
+    title: "JobYoink (In Progress)",
+    description:
+      "A Chrome extension that copies a job posting's description and key details (title, company, location type, pay, job ID) in one click, ready to paste into Claude or ChatGPT. Tested on six career sites that each hide job details in a different place. Runs entirely in the browser with no network requests.",
+    tools: ["JavaScript", "Chrome Extension", "Manifest V3", "HTML", "CSS"],
+    image: "/jobyoink.webp",
+    github: "https://github.com/ruchipotamsetti/jobyoink",
+  },
+  {
     title: "Bean Journal (In Progress)",
     description:
       "A full-stack coffee logging app where users track coffees they've tried and browse recipes to recreate drinks at home. Features custom design system with unique typography and color palette.",

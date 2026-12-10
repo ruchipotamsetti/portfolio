@@ -36,27 +36,13 @@ const THEME_SWATCHES: Record<DisplayMode, Record<string, string>> = {
   },
 };
 
-/** Formats the current time in EST (America/New_York). */
-function getESTTime(): { time: string; label: string } {
-  const now = new Date();
-  const formatter = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/New_York",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: true,
-  });
-  return { time: formatter.format(now), label: "EST" };
-}
-
 /**
- * Header renders the global navigation with a live EST clock,
- * a simple dark/light toggle icon, and responsive mobile menu.
+ * Header renders the global navigation, a simple dark/light toggle icon,
+ * and a responsive mobile menu.
  */
 export default function Header(): JSX.Element {
   const [mode, setMode] = useState<DisplayMode>("dark");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [clock, setClock] = useState<{ time: string; label: string } | null>(null);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
 
   /* ── Restore persisted theme ── */
@@ -77,15 +63,6 @@ export default function Header(): JSX.Element {
     });
     window.localStorage.setItem(THEME_STORAGE_KEY, mode);
   }, [mode]);
-
-  /* ── Live clock ticking every second ── */
-  useEffect(() => {
-    setClock(getESTTime());
-    const interval = setInterval(() => {
-      setClock(getESTTime());
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   /* ── Close mobile menu on outside click ── */
   useEffect(() => {
@@ -139,13 +116,8 @@ export default function Header(): JSX.Element {
     <header className="header px-4">
       {/* ── Desktop nav (inside pill) ── */}
       <div className="header-content hidden items-center justify-between px-5 py-3 md:flex" style={{ color: "var(--nav-base-color)" }}>
-        {/* Live clock — left side */}
-        {clock && (
-          <div className="flex items-center gap-2 pl-2 text-xs font-medium tabular-nums opacity-70">
-            <span>{clock.time}</span>
-            <span className="opacity-50">{clock.label}</span>
-          </div>
-        )}
+        {/* Spacer matching the theme toggle's width keeps the links centered */}
+        <span className="w-9" aria-hidden="true" />
 
         {/* Nav links — center */}
         <nav className="flex items-center gap-2">
@@ -184,14 +156,6 @@ export default function Header(): JSX.Element {
             <path d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
-
-        {/* Clock — center on mobile */}
-        {clock && (
-          <div className="flex items-center gap-1.5 text-xs font-medium tabular-nums opacity-70">
-            <span>{clock.time}</span>
-            <span className="opacity-50">{clock.label}</span>
-          </div>
-        )}
 
         <button
           type="button"
