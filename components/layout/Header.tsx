@@ -44,6 +44,7 @@ export default function Header(): JSX.Element {
   const [mode, setMode] = useState<DisplayMode>("dark");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement | null>(null);
 
   /* ── Restore persisted theme ── */
   useEffect(() => {
@@ -70,7 +71,10 @@ export default function Header(): JSX.Element {
 
     const handlePointerDown = (event: PointerEvent) => {
       const mobileNode = mobileMenuRef.current;
-      if (mobileNode && mobileNode.contains(event.target as Node)) return;
+      const target = event.target as Node;
+      if (mobileNode && mobileNode.contains(target)) return;
+      // Let the hamburger's own click handler toggle the menu closed.
+      if (mobileToggleRef.current?.contains(target)) return;
       setMobileMenuOpen(false);
     };
 
@@ -147,6 +151,7 @@ export default function Header(): JSX.Element {
       {/* ── Mobile nav (outside pill, always visible below md) ── */}
       <div className="flex w-full items-center justify-between px-2 py-3 md:hidden" style={{ color: "var(--nav-base-color)" }}>
         <button
+          ref={mobileToggleRef}
           type="button"
           className="rounded-md p-2"
           onClick={toggleMobileMenu}
