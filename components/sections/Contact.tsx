@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useState } from "react";
 import type { JSX } from "react";
 import { contactDetails, heroContent } from "@content/portfolio";
@@ -7,7 +8,7 @@ import { usePrefersReducedMotion } from "@hooks/usePrefersReducedMotion";
 import { useScrollTrigger, type ScrollTriggerSetup } from "@hooks/useScrollTrigger";
 
 /**
- * Contact closes the portfolio story with a clear call to connect.
+ * Contact closes the page: what Ruchita is looking for and how to reach her.
  * A subtle background color shift signals the narrative conclusion,
  * and the BackgroundScene ribbons return to their calmest state —
  * mirroring the Hero section and giving the entire page a sense of closure.
@@ -162,11 +163,22 @@ export default function Contact(): JSX.Element {
       <div className="relative z-10 mx-auto max-w-3xl">
         {/* ── Contact card ── */}
         <div className="contact-card rounded-3xl border border-white/10 bg-white/[0.04] px-5 py-10 text-center backdrop-blur-sm sm:px-14 sm:py-20">
+          <div className="relative mx-auto mb-6 h-24 w-24 sm:h-28 sm:w-28">
+            <div className="doodle-bubble absolute inset-[-6%] rounded-full" />
+            <Image
+              src="/character/waving.png"
+              alt=""
+              fill
+              sizes="7rem"
+              className="object-contain"
+              unoptimized
+            />
+          </div>
           <h2 className="contact-heading text-3xl font-semibold text-slate-50 sm:text-4xl md:text-5xl">
-            Let&rsquo;s work together.
+            Let&rsquo;s talk.
           </h2>
           <p className="contact-subtext mx-auto mt-5 max-w-md text-base text-slate-300 sm:text-lg">
-            Have a project in mind? Let&rsquo;s build something amazing together.
+            I&rsquo;m looking for a full-time software engineering role. If you&rsquo;re hiring, or you want to talk about something on this page, email me.
           </p>
 
           {/* ── Email action buttons ── */}
@@ -203,6 +215,13 @@ export default function Contact(): JSX.Element {
               <span className="text-xs font-semibold">{social.label}</span>
             </a>
           ))}
+          <a
+            href={heroContent.resume}
+            download="Ruchita_Potamsetti_Resume.pdf"
+            className="contact-social flex h-10 items-center justify-center rounded-full border border-white/15 px-5 text-slate-300 transition hover:text-[var(--nav-hover-color)]"
+          >
+            <span className="text-xs font-semibold">Resume</span>
+          </a>
         </div>
       </div>
     </section>

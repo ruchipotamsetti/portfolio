@@ -2,20 +2,14 @@
 
 import { useCallback } from "react";
 import type { JSX } from "react";
-import { experienceEntries } from "@content/portfolio";
+import { aboutContent, experienceEntries } from "@content/portfolio";
 import { usePrefersReducedMotion } from "@hooks/usePrefersReducedMotion";
 import { useScrollTrigger, type ScrollTriggerSetup } from "@hooks/useScrollTrigger";
 
-/** Bio text — preserved exactly from previous implementation. */
-const BIO_TEXT =
-  "I'm the kind of engineer who gets genuinely curious about why something works, not just that it works. I like sitting at the edge of a problem long enough to understand it properly before jumping into solutions. I've worked across enough domains and tech stacks to know that the tools change,  the thinking doesn't.";
-
 /**
- * About narrates Ruchita's path and surfaces her professional experience timeline.
- * The transition from Hero to About is continuous — as the hero content fades out,
- * the About heading begins sliding in from the left as part of the same scroll
- * movement. Bio text reveals word-by-word with scrub, and experience milestones
- * pop in with stagger.
+ * About opens with a short personal intro, then lists professional experience.
+ * The heading slides in from the left, the bio reveals word by word with scrub
+ * (screen readers get the full sentence once), and experience cards stagger in.
  */
 export default function About(): JSX.Element {
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -24,11 +18,10 @@ export default function About(): JSX.Element {
     ({ scope, gsap, selector }) => {
       const heading = selector(".about-heading");
       const bioWords = selector(".bio-word");
-      const milestones = selector(".about-milestone");
       const cards = selector(".about-card");
 
       if (prefersReducedMotion) {
-        gsap.set([heading, bioWords, milestones, cards], { opacity: 1, x: 0, y: 0 });
+        gsap.set([heading, bioWords, cards], { opacity: 1, x: 0, y: 0 });
         return;
       }
 
@@ -64,23 +57,6 @@ export default function About(): JSX.Element {
         },
       });
 
-      /* ── Horizontal milestones pop in ── */
-      gsap.set(milestones, { opacity: 0, scale: 0.7, y: 20 });
-      gsap.to(milestones, {
-        opacity: 1,
-        scale: 1,
-        y: 0,
-        stagger: 0.12,
-        ease: "back.out(1.4)",
-        force3D: true,
-        scrollTrigger: {
-          trigger: selector(".about-timeline"),
-          start: "top 80%",
-          end: "top 50%",
-          scrub: true,
-        },
-      });
-
       /* ── Experience cards stagger in ── */
       gsap.set(cards, { opacity: 0, y: 48 });
       gsap.to(cards, {
@@ -112,65 +88,50 @@ export default function About(): JSX.Element {
             About
           </p>
           <h2 className="mt-4 text-3xl font-semibold text-slate-50 sm:text-4xl">
-            I build things. I break things. I figure out why. Repeat.
+            {aboutContent.heading}
           </h2>
         </div>
 
-        {/* ── Bio text with word-by-word reveal ── */}
+        {/* ── Bio: word-by-word reveal is visual only; screen readers read the sentence ── */}
         <p className="max-w-3xl text-base leading-relaxed text-slate-300">
-          {BIO_TEXT.split(" ").map((word, i) => (
-            <span key={i} className="mr-1 inline-block overflow-hidden">
-              <span className="bio-word inline-block">{word}</span>
-            </span>
-          ))}
+          <span className="sr-only">{aboutContent.bio}</span>
+          <span aria-hidden="true">
+            {aboutContent.bio.split(" ").map((word, i) => (
+              <span key={i} className="mr-1 inline-block overflow-hidden">
+                <span className="bio-word inline-block">{word}</span>
+              </span>
+            ))}
+          </span>
         </p>
 
-        {/* ── Timeline — vertical centered (mobile) / horizontal (desktop) ── */}
-        <div className="about-timeline relative">
-          {/* Connecting line — vertical on mobile, horizontal on desktop */}
-          <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-white/10 md:left-0 md:top-[7px] md:h-px md:w-full md:translate-x-0" />
-
-          <div className="flex flex-col items-center gap-8 md:flex-row md:gap-0 md:justify-between">
-            {experienceEntries.map((entry) => (
-              <div
-                key={`${entry.role}-${entry.period}`}
-                className="about-milestone relative flex flex-col items-center md:px-2"
-              >
-                {/* Dot */}
-                <div className="relative z-10 mb-2 h-3.5 w-3.5 rounded-full border-2 border-[var(--nav-hover-color)] bg-slate-950" />
-                <p className="text-xs uppercase tracking-wide text-slate-400">
-                  {entry.period.split(" - ")[0]}
-                </p>
-                <p className="mt-1 max-w-[10rem] text-center text-xs font-medium text-slate-200">
-                  {entry.role}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ── Experience cards ── */}
-        <div className="about-cards grid gap-8">
+        {/* ── Experience ── */}
+        <h3 className="about-experience-title -mb-2 text-xl font-semibold text-slate-50 sm:text-2xl md:-mb-6">
+          Experience
+        </h3>
+        <div className="about-cards grid gap-6 md:gap-8">
           {experienceEntries.map((entry) => (
             <article
               key={`${entry.role}-${entry.period}`}
               className="about-card will-change-transform-opacity rounded-3xl border border-white/10 bg-slate-900/40 p-6 backdrop-blur"
             >
               <header>
-                <h3 className="text-lg font-semibold text-slate-50 sm:text-xl">
+                <h4 className="text-lg font-semibold text-slate-50 sm:text-xl">
                   {entry.role}
                   <span className="block text-sm font-normal text-slate-300/90 sm:inline sm:pl-2">
-                    | {entry.organization}
+                    at {entry.organization}
                   </span>
-                </h3>
-                <p className="mt-1 text-xs uppercase tracking-wide text-slate-400">
+                </h4>
+                <p className="mt-1 text-sm text-slate-400">
                   {entry.period}
                 </p>
+                {entry.context ? (
+                  <p className="about-context mt-3 text-sm italic text-slate-300">{entry.context}</p>
+                ) : null}
               </header>
               <ul className="mt-4 space-y-2 text-sm text-slate-200">
                 {entry.bullets.map((bullet) => (
                   <li key={bullet} className="flex gap-2">
-                    <span className="mt-1 inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[var(--nav-hover-color)]" />
+                    <span className="mt-1 inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[var(--nav-hover-color)]" aria-hidden="true" />
                     <span>{bullet}</span>
                   </li>
                 ))}

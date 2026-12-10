@@ -1,5 +1,6 @@
 import type { JSX } from "react";
 import About from "@components/sections/About";
+import Approach from "@components/sections/Approach";
 import Contact from "@components/sections/Contact";
 import Hero from "@components/sections/Hero";
 import Projects from "@components/sections/Projects";
@@ -18,9 +19,10 @@ export default function HomePage(): JSX.Element {
       <LazyBackgroundScene />
       <ScrollNarrative>
         <Hero />
-        <About />
-        <Skills />
         <Projects />
+        <About />
+        <Approach />
+        <Skills />
         <Contact />
       </ScrollNarrative>
     </>

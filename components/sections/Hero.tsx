@@ -89,8 +89,8 @@ function pickRandom(max: number, count: number): number[] {
 
 /**
  * Hero introduces Ruchita with a pinned cinematic scroll moment.
- * The heading reveals character by character, followed by subtitle, quote,
- * CTA, and social links — then the entire hero fades out as the user
+ * The heading reveals character by character, followed by her role, a one-line
+ * intro, credentials, availability, the resume button, and social links — then the entire hero fades out as the user
  * scrolls into the About section, creating a continuous narrative transition.
  *
  * The avatar column is replaced with a floating doodle collage —
@@ -288,7 +288,7 @@ export default function Hero(): JSX.Element {
     <section
       id="hero"
       ref={heroRef}
-      className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 sm:px-6"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pb-12 pt-24 sm:px-6 md:py-0"
     >
       {/* Radial gradient backdrop */}
       <div className="hero-background pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(96,165,250,0.32),transparent_60%),radial-gradient(circle_at_80%_30%,rgba(147,197,253,0.14),transparent_70%)] blur-3xl" />
@@ -296,15 +296,18 @@ export default function Hero(): JSX.Element {
       {/* Main content wrapper — target for exit animation */}
       <div className="hero-content will-change-transform-opacity relative z-10 grid w-full max-w-6xl items-center gap-6 sm:gap-8 lg:gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         {/* Copy column */}
-        <div className="space-y-6 text-left md:space-y-8">
-          {/* <p className="hero-subheading text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-slate-300/80 sm:text-sm sm:tracking-[0.3em]">
-            {heroContent.subheading}
-          </p> */}
+        <div className="space-y-6 text-left md:space-y-7">
+          <p className="hero-subheading text-lg font-medium text-[var(--nav-hover-color)] sm:text-xl">
+            {heroContent.role}
+          </p>
 
-          {/* Character-by-character heading — words are grouped to prevent mid-word wrapping */}
-          <h1 className="text-3xl font-semibold text-slate-50 sm:text-5xl md:text-6xl">
-            {heroContent.headline.split(" ").map((word, wi, words) => (
-              <span key={wi} className="inline-flex">
+          {/* Character-by-character heading. Screen readers get the name once via aria-label. */}
+          <h1
+            aria-label={heroContent.name}
+            className="!mt-2 text-3xl font-semibold text-slate-50 sm:text-5xl md:text-6xl"
+          >
+            {heroContent.name.split(" ").map((word, wi, words) => (
+              <span key={wi} className="inline-flex" aria-hidden="true">
                 {word.split("").map((char, ci) => (
                   <span key={ci} className="inline-block overflow-hidden">
                     <span className="hero-char inline-block">{char}</span>
@@ -315,17 +318,34 @@ export default function Hero(): JSX.Element {
             ))}
           </h1>
 
-          <p className="hero-quote text-base text-slate-200/90 sm:text-xl">
-            &ldquo;{heroContent.quote}&rdquo;
+          <p className="hero-quote max-w-xl text-base text-slate-200/90 sm:text-xl">
+            {heroContent.intro}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <ul className="hero-quote hero-credentials space-y-1.5 text-sm text-slate-300 sm:text-base">
+            {heroContent.credentials.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+
+          <p className="hero-quote hero-availability flex items-center gap-2.5 text-sm font-medium text-slate-100 sm:text-base">
+            <span className="h-2 w-2 flex-shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
+            {heroContent.availability}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <a
               href={heroContent.resume}
               download="Ruchita_Potamsetti_Resume.pdf"
-              className="hero-cta-btn rounded-full bg-slate-50 px-6 py-3 text-sm font-semibold text-slate-900 shadow-[0_0_0_0_rgba(96,165,250,0.4)] transition hover:bg-slate-200 animate-[cta-pulse_2.5s_ease-in-out_infinite]"
+              className="hero-cta-btn rounded-full bg-slate-50 px-5 py-3 sm:px-6 text-sm font-semibold text-slate-900 shadow-[0_0_0_0_rgba(96,165,250,0.4)] transition hover:bg-slate-200 animate-[cta-pulse_2.5s_ease-in-out_infinite]"
             >
-              Download CV
+              Download resume
+            </a>
+            <a
+              href="#projects"
+              className="hero-social-link flex h-11 items-center rounded-full border border-white/15 px-4 text-sm sm:px-5 font-semibold text-slate-200 transition hover:text-[var(--nav-hover-color)]"
+            >
+              See my work
             </a>
             <div className="flex gap-3">
               {heroContent.socials.map((social) => {
@@ -368,7 +388,7 @@ export default function Hero(): JSX.Element {
                   {isTransitioning && prevCharIndex !== charIndex && (
                     <Image
                       src={allCharacters[prevCharIndex]}
-                      alt="Character doodle"
+                      alt=""
                       fill
                       sizes="(min-width: 1024px) 22rem, 18rem"
                       className="doodle-fade-out object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.15)]"
@@ -379,7 +399,7 @@ export default function Hero(): JSX.Element {
                   {/* Incoming image — fades & scales in */}
                   <Image
                     src={allCharacters[charIndex]}
-                    alt="Character doodle"
+                    alt=""
                     fill
                     sizes="(min-width: 1024px) 22rem, 18rem"
                     className={`object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.15)] ${

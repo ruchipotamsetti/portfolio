@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useRef } from "react";
 import type { JSX } from "react";
-import { projectsData } from "@content/portfolio";
+import { otherWork, projectsData } from "@content/portfolio";
 import { usePrefersReducedMotion } from "@hooks/usePrefersReducedMotion";
 import { useScrollTrigger, type ScrollTriggerSetup } from "@hooks/useScrollTrigger";
 
@@ -18,8 +18,8 @@ const PLACEHOLDER_GRADIENTS = [
 ];
 
 /**
- * Projects highlights shipped work with GSAP-driven staggered entrances and
- * a 3D perspective tilt effect on hover (via mousemove + useRef, no library).
+ * Projects shows featured work as cards (GSAP-driven staggered entrances and
+ * a 3D perspective tilt on hover), followed by a compact list of other work.
  * The first 3 cards animate together, and any remaining cards follow with a
  * slightly longer delay — creating a natural reading cadence.
  */
@@ -134,14 +134,14 @@ export default function Projects(): JSX.Element {
             Projects
           </p>
           <h2 className="mt-4 text-3xl font-semibold text-slate-50 sm:text-4xl">
-            Building useful, human-centered tools
+            Things I&apos;ve built
           </h2>
           <p className="mt-4 text-base text-slate-300">
             I build best when a problem genuinely bothers me. These are the projects where that was definitely the case.
           </p>
         </div>
 
-        {/* ── Project card grid ── */}
+        {/* ── Featured project cards ── */}
         <div className="project-grid grid gap-6 md:grid-cols-2">
           {projectsData.map((project, index) => (
             <article
@@ -160,11 +160,26 @@ export default function Projects(): JSX.Element {
                   {project.image ? (
                     <Image
                       src={project.image}
-                      alt={project.title}
+                      alt={`${project.title} screenshot`}
                       fill
                       sizes="(min-width: 768px) 50vw, 100vw"
                       className="object-cover"
                     />
+                  ) : project.doodle ? (
+                    /* ── Character doodle for work that has nothing public to show ── */
+                    <div className="project-doodle flex h-full w-full items-center justify-center">
+                      <div className="relative h-32 w-32 sm:h-40 sm:w-40">
+                        <div className="doodle-bubble absolute inset-[-8%] rounded-full" />
+                        <Image
+                          src={project.doodle}
+                          alt=""
+                          fill
+                          sizes="10rem"
+                          className="object-contain"
+                          unoptimized
+                        />
+                      </div>
+                    </div>
                   ) : (
                     /* ── Dynamic placeholder ── */
                     (() => {
@@ -176,13 +191,6 @@ export default function Projects(): JSX.Element {
                             background: `linear-gradient(135deg, ${grad[0]}22, ${grad[1]}33)`,
                           }}
                         >
-                          {/* Decorative dots grid */}
-                          <div className="pointer-events-none absolute inset-0 opacity-[0.06]" style={{
-                            backgroundImage: `radial-gradient(circle, ${grad[0]} 1px, transparent 1px)`,
-                            backgroundSize: "20px 20px",
-                          }} />
-
-                          {/* Project initial */}
                           <span
                             className="relative z-10 text-4xl font-bold sm:text-5xl"
                             style={{
@@ -201,18 +209,32 @@ export default function Projects(): JSX.Element {
                 </div>
                 <div className="flex flex-1 flex-col gap-4 p-4 sm:p-6">
                   <div>
-                    <h3 className="text-lg font-semibold text-slate-100">
+                    <p className="project-area text-sm font-medium text-[var(--nav-hover-color)]">
+                      {project.area}
+                    </p>
+                    <h3 className="mt-1 text-lg font-semibold text-slate-100">
                       {project.title}
                     </h3>
-                    <p className="mt-2 text-sm text-slate-300">
+                    {project.status ? (
+                      <p className="project-status mt-0.5 text-xs text-slate-400">{project.status}</p>
+                    ) : null}
+                    <p className="mt-3 text-sm text-slate-300">
                       {project.description}
                     </p>
                   </div>
-                  <ul className="flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-wide text-slate-200/80">
+                  <ul className="project-highlights space-y-2 text-sm text-slate-200">
+                    {project.highlights.map((item) => (
+                      <li key={item} className="flex gap-2">
+                        <span className="mt-[0.45rem] inline-block h-1 w-1 flex-shrink-0 rounded-full bg-[var(--nav-hover-color)]" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <ul className="flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-wide text-slate-200/80" aria-label="Tools">
                     {project.tools.map((tool) => (
                       <li
                         key={tool}
-                        className="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1"
+                        className="project-tool rounded-full border border-white/10 bg-slate-950/40 px-3 py-1"
                       >
                         {tool}
                       </li>
@@ -244,6 +266,49 @@ export default function Projects(): JSX.Element {
               </div>
             </article>
           ))}
+        </div>
+
+        {/* ── Other work: a plain list, not more cards ── */}
+        <div className="other-work mt-6 md:mt-10">
+          <h3 className="text-xl font-semibold text-slate-50 sm:text-2xl">Other work</h3>
+          <p className="mt-2 max-w-2xl text-sm text-slate-400">
+            Smaller projects, hackathons and things I built to learn something.
+          </p>
+          <ul className="mt-6 grid gap-x-12 md:grid-cols-2">
+            {otherWork.map((item) => (
+              <li key={item.title} className="other-work-item border-t border-white/10 py-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h4 className="text-base font-semibold text-slate-100">{item.title}</h4>
+                  <div className="flex gap-4 text-xs font-semibold">
+                    {item.github ? (
+                      <a
+                        href={item.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${item.title} on GitHub`}
+                        className="text-[var(--nav-hover-color)] transition hover:text-slate-100"
+                      >
+                        GitHub ↗
+                      </a>
+                    ) : null}
+                    {item.live ? (
+                      <a
+                        href={item.live}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${item.title} live site`}
+                        className="text-[var(--nav-hover-color)] transition hover:text-slate-100"
+                      >
+                        Live ↗
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+                <p className="mt-1.5 text-sm text-slate-300">{item.note}</p>
+                <p className="other-work-tools mt-2 text-xs text-slate-400">{item.tools.join(", ")}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

@@ -7,71 +7,82 @@ import { skillCategories } from "@content/portfolio";
 import { usePrefersReducedMotion } from "@hooks/usePrefersReducedMotion";
 
 /* ── react-icons imports (tree-shaken per icon) ── */
-import { FaHtml5, FaCss3Alt, FaReact, FaPython, FaJava, FaGitAlt, FaAws, FaDocker,FaNode } from "react-icons/fa";
+import { FaReact, FaPython, FaGitAlt, FaDocker } from "react-icons/fa";
 import {
   SiTypescript,
+  SiJavascript,
+  SiGo,
   SiNextdotjs,
   SiMui,
-  SiCplusplus,
   SiPostgresql,
   SiMongodb,
-  SiVercel,
-  SiVite,
   SiPrisma,
-  SiStreamlit,
-  SiApachekafka
+  SiApachekafka,
+  SiFastapi,
+  SiPlotly,
+  SiLangchain,
+  SiOpenai,
+  SiOllama,
+  SiScikitlearn,
+  SiClaude,
+  SiGithubcopilot,
+  SiPytest,
+  SiGithubactions,
 } from "react-icons/si";
 import { HiCode } from "react-icons/hi";
-import { AiOutlineKubernetes } from "react-icons/ai";
-import { VscVscode } from "react-icons/vsc";
 import { RiSupabaseFill, RiTailwindCssFill } from "react-icons/ri";
 import { DiRedis } from "react-icons/di";
+import { BsDatabase } from "react-icons/bs";
 /**
  * Icon map — maps the `icon` key from portfolio.ts to a react-icons component.
  * To add a new skill, just add a new entry here and in portfolio.ts.
  */
 const SKILL_ICONS: Record<string, ComponentType<{ className?: string }>> = {
-  html: FaHtml5,
-  css: FaCss3Alt,
-  react: FaReact,
-  typescript: SiTypescript,
-  nextjs: SiNextdotjs,
-  mui: SiMui,
-  cpp: SiCplusplus,
   python: FaPython,
-  java: FaJava,
+  typescript: SiTypescript,
+  javascript: SiJavascript,
+  go: SiGo,
+  sql: BsDatabase,
+  react: FaReact,
+  nextjs: SiNextdotjs,
+  tailwind: RiTailwindCssFill,
+  mui: SiMui,
+  plotly: SiPlotly,
+  fastapi: SiFastapi,
   postgres: SiPostgresql,
   mongodb: SiMongodb,
-  git: FaGitAlt,
-  vercel: SiVercel,
-  vite: SiVite,
-  aws: FaAws,
-  kubernetes: AiOutlineKubernetes,
-  docker: FaDocker,
-  vscode: VscVscode,
-  supabase: RiSupabaseFill,
-  nodejs: FaNode,
-  prisma: SiPrisma,
-  streamlit: SiStreamlit,
-  tailwind: RiTailwindCssFill,
-  kafka: SiApachekafka,
   redis: DiRedis,
+  kafka: SiApachekafka,
+  prisma: SiPrisma,
+  supabase: RiSupabaseFill,
+  langchain: SiLangchain,
+  openai: SiOpenai,
+  ollama: SiOllama,
+  scikitlearn: SiScikitlearn,
+  claude: SiClaude,
+  copilot: SiGithubcopilot,
+  pytest: SiPytest,
+  githubactions: SiGithubactions,
+  docker: FaDocker,
+  git: FaGitAlt,
 };
 
 /** Category accent colors. */
 const CATEGORY_COLORS: Record<string, string> = {
-  "Frontend Development": "#38bdf8",
-  "Backend Development": "#a855f7",
-  "Cloud and DevOps": "#facc15",
-  "Tools and Technologies": "#f472b6",
+  "Languages": "#38bdf8",
+  "Frontend": "#f472b6",
+  "Backend and data": "#a855f7",
+  "AI": "#34d399",
+  "Testing and delivery": "#facc15",
 };
 
 /** Category accent as subtle border glow. */
 const CATEGORY_GLOW: Record<string, string> = {
-  "Frontend Development": "rgba(56,189,248,0.25)",
-  "Backend Development": "rgba(168,85,247,0.25)",
-  "Cloud and DevOps": "rgba(250,204,21,0.25)",
-  "Tools and Technologies": "rgba(244,114,182,0.25)",
+  "Languages": "rgba(56,189,248,0.25)",
+  "Frontend": "rgba(244,114,182,0.25)",
+  "Backend and data": "rgba(168,85,247,0.25)",
+  "AI": "rgba(52,211,153,0.25)",
+  "Testing and delivery": "rgba(250,204,21,0.25)",
 };
 
 /**

@@ -505,11 +505,13 @@ body{
   backdrop-filter: blur(12px);
 }
 
-[data-theme="light"] .about-card h3 {
+[data-theme="light"] .about-card h3,
+[data-theme="light"] .about-card h4 {
   color: #1e1035 !important;
 }
 
-[data-theme="light"] .about-card h3 span {
+[data-theme="light"] .about-card h3 span,
+[data-theme="light"] .about-card h4 span {
   color: #3d2b5a !important;
 }
 
@@ -591,7 +593,7 @@ body{
   color: #3d2b5a !important;
 }
 
-[data-theme="light"] .project-animate li {
+[data-theme="light"] .project-animate .project-tool {
   background: rgba(245, 243, 255, 0.85) !important;
   border-color: rgba(124, 58, 237, 0.06) !important;
   color: #3d2b5a !important;
@@ -654,6 +656,63 @@ body{
 
 [data-theme="light"] .contact-wipe {
   background: linear-gradient(to right, transparent, #7c3aed, transparent) !important;
+}
+
+/* ── Phase 1 additions: hero details, featured cards, other work,
+   experience, how I work, education ── */
+[data-theme="light"] p.hero-subheading {
+  color: #7c3aed !important;
+}
+
+[data-theme="light"] .hero-credentials,
+[data-theme="light"] .hero-availability {
+  color: #271845 !important;
+}
+
+[data-theme="light"] .project-animate .project-area {
+  color: #7c3aed !important;
+}
+
+[data-theme="light"] .project-animate .project-status {
+  color: #5b4a7a !important;
+}
+
+[data-theme="light"] .project-highlights li {
+  color: #271845 !important;
+}
+
+[data-theme="light"] .project-doodle {
+  background: #ede9fe;
+}
+
+[data-theme="light"] .other-work h3,
+[data-theme="light"] .other-work h4,
+[data-theme="light"] .about-experience-title,
+[data-theme="light"] .approach-title,
+[data-theme="light"] .approach-item h3,
+[data-theme="light"] .education-item h3 {
+  color: #1e1035 !important;
+}
+
+[data-theme="light"] .other-work p,
+[data-theme="light"] .approach-item p,
+[data-theme="light"] .education-item p,
+[data-theme="light"] .education-cert,
+[data-theme="light"] .skills-intro,
+[data-theme="light"] .about-card .about-context {
+  color: #3d2b5a !important;
+}
+
+[data-theme="light"] .other-work .other-work-tools {
+  color: #5b4a7a !important;
+}
+
+[data-theme="light"] .other-work-item {
+  border-color: rgba(124, 58, 237, 0.12) !important;
+}
+
+[data-theme="light"] .other-work a {
+  color: #7c3aed !important;
 }
 
 /* ── Header dropdowns & mobile menu ── */

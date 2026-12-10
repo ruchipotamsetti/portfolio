@@ -6,9 +6,11 @@ import type { JSX } from "react";
 import { usePrefersReducedMotion } from "@hooks/usePrefersReducedMotion";
 import { useScrollTrigger, type ScrollTriggerSetup } from "@hooks/useScrollTrigger";
 import SkillConstellation from "@components/skills/SkillConstellation";
+import { certifications, educationEntries } from "@content/portfolio";
 
 /**
- * Skills showcases capabilities with an animated 2D skill constellation.
+ * Skills lists education first, then the tools that show up in the work above,
+ * using an animated 2D skill constellation.
  * Categories are grouped with color-coded accents and floating badge animations.
  * Entrance is driven by GSAP ScrollTrigger scrub for seamless scrollytelling.
  */
@@ -84,12 +86,31 @@ export default function Skills(): JSX.Element {
             Skills
           </p>
           <h2 className="mt-4 text-3xl font-semibold text-slate-50 sm:text-4xl">
-            Technical depth across the stack
+            Education and tools
           </h2>
-          <p className="mt-4 text-base text-slate-300">
-            I have never met a layer of the stack I wasn&apos;t at least a little curious about. Frontend, backend, databases, infrastructure; I don&apos;t have a strong preference for where I work, just a strong preference for doing it well.
-          </p>
         </div>
+
+        {/* ── Education ── */}
+        <div className="education grid gap-6 sm:grid-cols-2 md:max-w-4xl">
+          {educationEntries.map((entry) => (
+            <div key={entry.degree} className="education-item border-l-2 border-[var(--nav-hover-color)] pl-4">
+              <h3 className="text-base font-semibold text-slate-50 sm:text-lg">{entry.degree}</h3>
+              <p className="mt-1 text-sm text-slate-300">{entry.school}</p>
+              <p className="mt-1 text-sm text-slate-400">
+                {entry.period}, {entry.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+        {certifications.length > 0 ? (
+          <p className="education-cert -mt-2 text-sm text-slate-300 md:-mt-4">
+            Certified: {certifications.join(", ")}
+          </p>
+        ) : null}
+
+        <p className="skills-intro max-w-3xl text-base text-slate-300">
+          Everything below shows up in a job or a project on this page. If I haven&apos;t built something real with it, it isn&apos;t on the list.
+        </p>
 
         {/* ── Animated skill constellation ── */}
         <div className="skills-constellation">

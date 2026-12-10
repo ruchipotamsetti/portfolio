@@ -5,9 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const NAVIGATION_ITEMS: Array<{ readonly id: string; readonly label: string }> = [
   { id: "hero", label: "Home" },
+  { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
 ];
 
