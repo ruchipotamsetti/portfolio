@@ -1,14 +1,37 @@
+/**
+ * Palette tints. Lavender is Ruchita's own color; each other tint marks one
+ * kind of work and means the same thing everywhere on the page.
+ */
+export type Tone = "lav" | "peri" | "orc" | "gla" | "hon";
+
+export const TONE_LABELS: Readonly<Record<Exclude<Tone, "lav">, string>> = {
+  peri: "Backend and data",
+  orc: "Frontend",
+  gla: "AI and research",
+  hon: "Full-stack and delivery",
+};
+
 export interface ExperienceEntry {
+  /** Stable id, used to remember which rows are open. */
+  readonly id: string;
+  /** Short year label for the badge, for example "2026" or "2023–24". */
+  readonly year: string;
+  readonly tone: Tone;
   readonly role: string;
   readonly organization: string;
   readonly period: string;
-  /** One line of context about the team or product, shown under the title. */
+  /** One line shown on the closed row, carrying the strongest result. */
+  readonly summary: string;
+  /** One line of context about the team or product, shown when the row is open. */
   readonly context?: string;
   readonly bullets: readonly string[];
+  /** Tools used in the role, shown when the row is open. */
+  readonly stack: string;
 }
 
 export interface ProjectSummary {
   readonly title: string;
+  readonly tone: Tone;
   /** The kind of work this shows, in plain words (for example "Backend and data"). */
   readonly area: string;
   /** Optional status line, for example "In progress". */
@@ -24,12 +47,15 @@ export interface ProjectSummary {
   readonly doodle?: string;
   readonly github?: string;
   readonly live?: string;
+  /** Label for the live link's main button, when there's no write-up (for example "Try it live"). */
+  readonly liveLabel?: string;
   /** Slug of the write-up at /projects/[slug], if there is one. */
   readonly writeup?: string;
 }
 
 export interface OtherWorkItem {
   readonly title: string;
+  readonly tone: Tone;
   readonly note: string;
   readonly tools: readonly string[];
   readonly github?: string;
@@ -40,9 +66,11 @@ export interface WorkHabit {
   readonly title: string;
   readonly body: string;
   readonly doodle: string;
+  readonly tone: Tone;
 }
 
 export interface EducationEntry {
+  readonly tone: Tone;
   readonly degree: string;
   readonly school: string;
   readonly period: string;
@@ -51,13 +79,8 @@ export interface EducationEntry {
 
 export interface SkillCategory {
   readonly label: string;
-  readonly items: readonly SkillItem[];
-}
-
-export interface SkillItem {
-  /** Key used to look up the react-icons component in the icon map. */
-  readonly icon: string;
-  readonly title: string;
+  readonly tone: Tone;
+  readonly items: readonly string[];
 }
 
 export interface HeroContent {
@@ -66,7 +89,6 @@ export interface HeroContent {
   readonly intro: string;
   readonly credentials: readonly string[];
   readonly availability: string;
-  readonly characters: readonly string[];
   readonly resume: string;
   readonly socials: readonly SocialLink[];
 }
@@ -94,21 +116,6 @@ export const heroContent: HeroContent = {
     "1.5 years building Pearson Test Prep at Ness Digital Engineering",
   ],
   availability: "Open to full-time software engineering roles",
-  characters: [
-    "/character/coding.webp",
-    "/character/debugging.webp",
-    "/character/deploying.webp",
-    "/character/drinking_coffee.webp",
-    "/character/excited.webp",
-    "/character/excited_about_new_feature.webp",
-    "/character/explaining_code.webp",
-    "/character/in_the_zone.webp",
-    "/character/new_idea.webp",
-    "/character/thinking_2.webp",
-    "/character/video_call.webp",
-    "/character/waving.webp",
-    "/character/working_on_whiteboard.webp",
-  ],
   resume: "/Ruchita_Potamsetti_Resume.pdf",
   socials: [
     { href: "https://github.com/ruchipotamsetti", label: "GitHub" },
@@ -118,18 +125,15 @@ export const heroContent: HeroContent = {
 };
 
 /**
- * Short personal intro shown at the top of the About section.
- */
-export const aboutContent = {
-  heading: "I like hard problems, clean solutions, and the occasional rabbit hole.",
-  bio: "I'm the kind of engineer who gets genuinely curious about why something works, not just that it works. I like sitting at the edge of a problem long enough to understand it properly before jumping into solutions. I've worked across enough domains and tech stacks to know that the tools change, the thinking doesn't.",
-} as const;
-
-/**
  * Professional experience, most recent first.
  */
 export const experienceEntries: ExperienceEntry[] = [
   {
+    id: "intersect",
+    year: "2026",
+    tone: "peri",
+    summary: "FHIR R6 API for remote patient monitoring, with 176 tests",
+    stack: "Python, FastAPI, MongoDB, pytest, Docker, Postman, HL7 FHIR",
     role: "Software Engineer",
     organization: "Intersect Healthcare Systems Inc.",
     period: "July 2026 to present",
@@ -142,6 +146,11 @@ export const experienceEntries: ExperienceEntry[] = [
     ],
   },
   {
+    id: "uf-intern",
+    year: "2026",
+    tone: "gla",
+    summary: "Mass spectrometry tools: region selection in under 0.7 s",
+    stack: "Python, Dash, Plotly, Tesseract OCR, PyInstaller",
     role: "Software Engineer Intern",
     organization: "University of Florida, Sun Lab",
     period: "January 2026 to April 2026",
@@ -153,6 +162,11 @@ export const experienceEntries: ExperienceEntry[] = [
     ],
   },
   {
+    id: "uf-gsa",
+    year: "2025",
+    tone: "gla",
+    summary: "Moved an LLM research pipeline to GPT-4o",
+    stack: "Python, LangChain, GPT-4o, Ollama",
     role: "Graduate Student Assistant",
     organization: "University of Florida, Sun Lab",
     period: "July 2025 to December 2025",
@@ -164,6 +178,11 @@ export const experienceEntries: ExperienceEntry[] = [
     ],
   },
   {
+    id: "ness",
+    year: "2023–24",
+    tone: "orc",
+    summary: "Rebuilt Pearson Test Prep in Next.js and React",
+    stack: "JavaScript, Next.js 13, React 18, Material UI",
     role: "Software Engineer",
     organization: "Ness Digital Engineering",
     period: "February 2023 to July 2024",
@@ -178,18 +197,18 @@ export const experienceEntries: ExperienceEntry[] = [
 ];
 
 /**
- * Featured projects. Each one shows a different kind of work.
+ * Featured projects, one per kind of work.
  */
 export const projectsData: ProjectSummary[] = [
   {
     title: "StreamRank",
+    tone: "peri",
     area: "Backend and data",
     description:
-      "A real-time movie recommendation engine. Click events stream through Kafka into Redis, and recommendations come from collaborative filtering with a cache in front.",
+      "A real-time movie recommendation engine: clicks stream through Kafka into Redis, and collaborative filtering picks what to show next.",
     highlights: [
-      "Serves cached recommendations in about 0.2 ms (p50) through a cache-aside layer with a 60-second TTL.",
-      "Cut peak memory at 10,000 users from 839 MB to 79 MB by computing similarity only for the user who asked.",
-      "Raised Kafka-to-Redis throughput from 2,100–3,300 to about 4,800 events/s by batching writes into Redis pipelines.",
+      "Cached recommendations in about 0.2 ms (p50)",
+      "Peak memory at 10,000 users cut from 839 MB to 79 MB",
     ],
     tools: ["Python", "Apache Kafka", "Redis", "scikit-learn", "Docker"],
     video: { src: "/projects/streamrank-demo.mp4", poster: "/projects/streamrank-demo-poster.webp" },
@@ -198,46 +217,48 @@ export const projectsData: ProjectSummary[] = [
   },
   {
     title: "JobYoink",
+    tone: "orc",
     area: "Frontend and product",
-    status: "In progress",
+    status: "in progress",
     description:
-      "A Chrome extension that copies a job posting's description and key details in one click, ready to paste into Claude or ChatGPT. I built it because I was tired of doing this by hand for every application.",
+      "A Chrome extension that copies a job posting's details and description in one click, ready to paste into Claude or ChatGPT.",
     highlights: [
-      "Reads title, company, location type, pay and job ID on Ashby, Greenhouse, Lever, Workable, Workday and Rippling, which each keep those details in a different place.",
-      "Marks anything it had to guess from the description text, and says \"Not listed\" instead of making something up.",
-      "Runs entirely in the browser: plain JavaScript, no frameworks, no servers, no network requests.",
+      "Works on six job sites that each hide details in a different place",
+      "Plain JavaScript, no servers, no network requests",
     ],
-    tools: ["JavaScript", "Chrome Extension", "Manifest V3", "HTML", "CSS"],
+    tools: ["JavaScript", "Chrome Extension", "Manifest V3"],
     image: "/jobyoink.webp",
     github: "https://github.com/ruchipotamsetti/jobyoink",
     writeup: "jobyoink",
   },
   {
-    title: "DeviceAssociation API",
-    area: "Backend and APIs",
-    status: "Work project at Intersect, code is private",
+    title: "Multi-Tool Research Agent",
+    tone: "gla",
+    area: "AI and research",
     description:
-      "An API built to the FHIR R6 specification that links remote-monitoring devices to patients, so every pulse oximeter reading is attributed to the right person.",
+      "Upload a research paper and get back a short digest: its field, a summary, keywords, related work and ideas for follow-up research.",
     highlights: [
-      "4 endpoints, all 8 standard search parameters, and role-based access across 7 platform roles.",
-      "176 pytest cases, including 18 that confirm each denied role gets a 403. A mutation check injected 6 bugs and the suite caught all of them.",
-      "Built with Claude Code and verified with tests and Postman.",
+      "Llama 3.3 70B through Groq classifies the paper, summarizes it and suggests next steps",
+      "spaCy pulls out keywords and named entities",
     ],
-    tools: ["Python", "FastAPI", "MongoDB", "pytest", "HL7 FHIR"],
-    doodle: "/character/working_on_whiteboard.webp",
+    tools: ["Python", "Groq", "Llama 3.3", "spaCy", "Streamlit"],
+    image: "/multi-tool-ra.png",
+    github: "https://github.com/ruchipotamsetti/multi-tool-ra",
+    live: "https://multi-tool-ra.streamlit.app/",
+    liveLabel: "Try it live",
   },
   {
     title: "Bean Journal",
+    tone: "hon",
     area: "Full-stack",
-    status: "In progress",
+    status: "in progress",
     description:
-      "A coffee journal for logging what you've tried, with a recipe matcher that suggests drinks you can make with what you already own.",
+      "A coffee journal with a recipe matcher that suggests drinks you can make with what you already own.",
     highlights: [
-      "Scores recipes out of 100 on coffee type, brew method, and the equipment and ingredients a user owns, and shows the reasons behind each match.",
-      "Every API route authenticates the request and scopes its queries to the signed-in user.",
-      "A GitHub Actions workflow typechecks and builds the app on every push and pull request.",
+      "Scores recipes out of 100 and shows why each one matched",
+      "Every API route is scoped to the signed-in user",
     ],
-    tools: ["Next.js", "TypeScript", "Supabase Auth", "PostgreSQL", "Prisma", "Tailwind CSS"],
+    tools: ["Next.js", "TypeScript", "Supabase Auth", "PostgreSQL", "Prisma"],
     image: "/bean-journal.png",
     github: "https://github.com/ruchipotamsetti/bean-journal",
     live: "https://my-bean-journal.vercel.app/",
@@ -250,40 +271,38 @@ export const projectsData: ProjectSummary[] = [
 export const otherWork: OtherWorkItem[] = [
   {
     title: "MediConnect",
-    note: "Hackathon project: an AI triage assistant that talks to patients and queues them for doctors. I built the voice input.",
+    tone: "orc",
+    note: "Hackathon project: an AI triage assistant for patients. I built the voice input.",
     tools: ["React", "Gemini API", "Speech Recognition"],
     github: "https://github.com/ruchipotamsetti/MediConnect",
     live: "https://gator-quad.vercel.app/",
   },
   {
     title: "TeleVitality Connect",
-    note: "Telemedicine platform, built in a team of 4. I built the Go REST APIs for doctor sign-up and login, role-based access, and password reset by emailed code, and wrote 49 unit tests for them.",
+    tone: "peri",
+    note: "Telemedicine platform, built in a team of 4. I built the Go REST APIs for doctor accounts and wrote 49 unit tests for them.",
     tools: ["Go", "React", "PostgreSQL", "JWT"],
     github: "https://github.com/ruchipotamsetti/TeleVitality_Connect",
   },
   {
-    title: "Multi-Tool Research Agent",
-    note: "Upload a research paper and it extracts the text, classifies the field, summarizes the findings and suggests directions to explore.",
-    tools: ["Python", "spaCy", "Groq", "Streamlit"],
-    github: "https://github.com/ruchipotamsetti/multi-tool-ra",
-    live: "https://multi-tool-ra.streamlit.app/",
-  },
-  {
     title: "Todo App",
+    tone: "hon",
     note: "A todo app with a Go backend and a React frontend.",
     tools: ["Go", "React", "MongoDB", "TanStack Query"],
     github: "https://github.com/ruchipotamsetti/Todo",
   },
   {
     title: "Expensio",
+    tone: "hon",
     note: "An expense tracker with running totals.",
     tools: ["C#", "ASP.NET MVC", "Entity Framework Core"],
     github: "https://github.com/ruchipotamsetti/Expensio",
   },
   {
     title: "This portfolio",
+    tone: "lav",
     note: "The site you're on.",
-    tools: ["Next.js", "TypeScript", "GSAP", "Three.js"],
+    tools: ["Next.js", "TypeScript", "Tailwind CSS"],
     github: "https://github.com/ruchipotamsetti/portfolio",
   },
 ];
@@ -296,16 +315,19 @@ export const workHabits: WorkHabit[] = [
     title: "I ask before I build.",
     body: "At Intersect I went back to my tech lead twice before writing any code. That caught a FHIR version mismatch and a DELETE endpoint in the brief that couldn't have worked as written.",
     doodle: "/character/thinking_2.webp",
+    tone: "peri",
   },
   {
-    title: "I check that it works, then I try to break it.",
+    title: "I check it works, then try to break it.",
     body: "The DeviceAssociation API has 176 tests. To find out whether they were any good, I ran a mutation check: 6 bugs were injected on purpose, and the tests caught every one.",
     doodle: "/character/debugging.webp",
+    tone: "orc",
   },
   {
-    title: "I use AI tools, and I check their work.",
+    title: "I use AI tools, and check their work.",
     body: "I build with Claude Code and GitHub Copilot. When Claude Code suggested performance changes for StreamRank, I kept them only after 11 equivalence tests showed the recommendations hadn't changed and repeated benchmarks showed the speedup was real.",
     doodle: "/character/explaining_code.webp",
+    tone: "gla",
   },
 ];
 
@@ -314,12 +336,14 @@ export const workHabits: WorkHabit[] = [
  */
 export const educationEntries: EducationEntry[] = [
   {
+    tone: "lav",
     degree: "M.S. in Computer Science",
     school: "University of Florida",
     period: "2024 to 2026",
     detail: "GPA 3.88 / 4.0",
   },
   {
+    tone: "hon",
     degree: "B.E. in Computer Engineering",
     school: "Savitribai Phule Pune University",
     period: "2018 to 2022",
@@ -328,65 +352,26 @@ export const educationEntries: EducationEntry[] = [
 ];
 
 export const certifications: readonly string[] = [
-  "GitHub Copilot certification (GitHub, 2026)",
+  "GitHub Copilot (GitHub, 2026)",
 ];
 
 /**
  * Skills, limited to what the work above actually uses.
  */
 export const skillCategories: SkillCategory[] = [
-  {
-    label: "Languages",
-    items: [
-      { icon: "python", title: "Python" },
-      { icon: "typescript", title: "TypeScript" },
-      { icon: "javascript", title: "JavaScript" },
-      { icon: "go", title: "Go" },
-      { icon: "sql", title: "SQL" },
-    ],
-  },
-  {
-    label: "Frontend",
-    items: [
-      { icon: "react", title: "React" },
-      { icon: "nextjs", title: "Next.js" },
-      { icon: "tailwind", title: "Tailwind CSS" },
-      { icon: "mui", title: "Material UI" },
-      { icon: "plotly", title: "Dash and Plotly" },
-    ],
-  },
+  { label: "Languages", tone: "lav", items: ["Python", "TypeScript", "JavaScript", "Go", "SQL"] },
   {
     label: "Backend and data",
-    items: [
-      { icon: "fastapi", title: "FastAPI" },
-      { icon: "postgres", title: "PostgreSQL" },
-      { icon: "mongodb", title: "MongoDB" },
-      { icon: "redis", title: "Redis" },
-      { icon: "kafka", title: "Apache Kafka" },
-      { icon: "prisma", title: "Prisma" },
-      { icon: "supabase", title: "Supabase" },
-    ],
+    tone: "peri",
+    items: ["FastAPI", "PostgreSQL", "MongoDB", "Redis", "Apache Kafka", "Prisma", "Supabase"],
   },
+  { label: "Frontend", tone: "orc", items: ["React", "Next.js", "Tailwind CSS", "Material UI", "Dash and Plotly"] },
   {
     label: "AI",
-    items: [
-      { icon: "langchain", title: "LangChain" },
-      { icon: "openai", title: "OpenAI API" },
-      { icon: "ollama", title: "Ollama" },
-      { icon: "scikitlearn", title: "scikit-learn" },
-      { icon: "claude", title: "Claude Code" },
-      { icon: "copilot", title: "GitHub Copilot" },
-    ],
+    tone: "gla",
+    items: ["LangChain", "OpenAI API", "Ollama", "scikit-learn", "Claude Code", "GitHub Copilot"],
   },
-  {
-    label: "Testing and delivery",
-    items: [
-      { icon: "pytest", title: "pytest" },
-      { icon: "githubactions", title: "GitHub Actions" },
-      { icon: "docker", title: "Docker" },
-      { icon: "git", title: "Git" },
-    ],
-  },
+  { label: "Testing and delivery", tone: "hon", items: ["pytest", "GitHub Actions", "Docker", "Git"] },
 ];
 
 /**

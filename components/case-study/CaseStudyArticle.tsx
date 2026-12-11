@@ -249,7 +249,7 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
   const slideLabel = (i: number) => (i === 0 ? "Overview" : study.sections[i - 1].heading);
 
   return (
-    <main className="case-study mx-auto w-full max-w-3xl px-6 pb-16 pt-28 md:pt-36">
+    <main className="case-study mx-auto w-full max-w-3xl px-6 pb-20 pt-8 md:pt-12">
       <Link href="/#projects" className="cs-back">
         Back to all projects
       </Link>
@@ -368,7 +368,7 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
           <div
             ref={viewportRef}
             className="cs-deck-viewport"
-            data-lenis-prevent
+           
             onScroll={checkOverflow}
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}

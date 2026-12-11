@@ -1,22 +1,27 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
-import SmoothScroller from "@components/ui/SmoothScroller";
-import ScrollProgress from "@components/ui/ScrollProgress";
 import Header from "@components/layout/Header";
 import Footer from "@components/layout/Footer";
-import PointerTracker from "@components/ui/PointerTracker";
 import LazyCustomCursor from "@components/ui/LazyCustomCursor";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { UMAMI_WEBSITE_ID } from "@/lib/analytics";
+import { THEME_INIT_SCRIPT } from "@components/ui/ThemeToggle";
 
-const spaceGrotesk = Space_Grotesk({
+/* Headings: a grotesque with some warmth and character. Body: a calm, readable sans. */
+const headingFont = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-space-grotesk",
+  axes: ["opsz"],
+  variable: "--font-heading",
+});
+
+const bodyFont = Instrument_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-body",
 });
 
 const SITE_URL = "https://ruchitapotamsetti.vercel.app";
@@ -61,32 +66,32 @@ interface RootLayoutProps {
 }
 
 /**
- * RootLayout wires global styles, pointer-driven background effects, and the shared site chrome.
- * This is a server component — client interactivity is handled by child components.
+ * RootLayout wires global styles, fonts, the color theme and the shared site chrome.
+ * The inline script in <head> sets the theme before the page paints, so a visitor
+ * on a light-mode device never sees a flash of the dark theme.
  */
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" className={spaceGrotesk.variable}>
-      <body className={`${spaceGrotesk.className} min-h-screen bg-transparent text-slate-100 antialiased`}>
-        <PointerTracker />
-        <SmoothScroller>
-          <ScrollProgress />
-          <Header />
-          <LazyCustomCursor />
-          {children}
-          <Analytics />
-          {/* Click and campaign tracking, only once an Umami site ID is configured.
-              data-domains keeps local and preview visits out of the numbers. */}
-          {UMAMI_WEBSITE_ID ? (
-            <Script
-              src="https://cloud.umami.is/script.js"
-              data-website-id={UMAMI_WEBSITE_ID}
-              data-domains="ruchitapotamsetti.vercel.app"
-              strategy="afterInteractive"
-            />
-          ) : null}
-          <Footer />
-        </SmoothScroller>
+    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`} data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body>
+        <LazyCustomCursor />
+        <Header />
+        {children}
+        <Footer />
+        <Analytics />
+        {/* Click and campaign tracking, only once an Umami site ID is configured.
+            data-domains keeps local and preview visits out of the numbers. */}
+        {UMAMI_WEBSITE_ID ? (
+          <Script
+            src="https://cloud.umami.is/script.js"
+            data-website-id={UMAMI_WEBSITE_ID}
+            data-domains="ruchitapotamsetti.vercel.app"
+            strategy="afterInteractive"
+          />
+        ) : null}
       </body>
     </html>
   );
