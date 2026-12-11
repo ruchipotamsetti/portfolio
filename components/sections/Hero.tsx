@@ -6,6 +6,7 @@ import type { JSX } from "react";
 import { heroContent } from "@content/portfolio";
 import { usePrefersReducedMotion } from "@hooks/usePrefersReducedMotion";
 import { useScrollTrigger, type ScrollTriggerSetup } from "@hooks/useScrollTrigger";
+import { trackClick } from "@/lib/analytics";
 
 const SOCIAL_ICONS: Record<string, JSX.Element> = {
   github: (
@@ -337,12 +338,14 @@ export default function Hero(): JSX.Element {
             <a
               href={heroContent.resume}
               download="Ruchita_Potamsetti_Resume.pdf"
+              {...trackClick("Resume download", { location: "hero" })}
               className="hero-cta-btn rounded-full bg-slate-50 px-5 py-3 sm:px-6 text-sm font-semibold text-slate-900 shadow-[0_0_0_0_rgba(96,165,250,0.4)] transition hover:bg-slate-200 animate-[cta-pulse_2.5s_ease-in-out_infinite]"
             >
               Download resume
             </a>
             <a
               href="#projects"
+              {...trackClick("See my work")}
               className="hero-social-link flex h-11 items-center rounded-full border border-white/15 px-4 text-sm sm:px-5 font-semibold text-slate-200 transition hover:text-[var(--nav-hover-color)]"
             >
               See my work
@@ -357,6 +360,7 @@ export default function Hero(): JSX.Element {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={social.label}
+                    {...trackClick("Social link", { site: key, location: "hero" })}
                     className="hero-social-link flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-slate-200 transition hover:text-[var(--nav-hover-color)]"
                   >
                     {SOCIAL_ICONS[key] ?? (

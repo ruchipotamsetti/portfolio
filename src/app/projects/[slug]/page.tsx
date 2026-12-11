@@ -19,9 +19,26 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) return {};
+  const title = `${study.title} | Ruchita Potamsetti`;
+  const url = `/projects/${study.slug}`;
   return {
-    title: `${study.title} | Ruchita Potamsetti`,
+    title,
     description: study.summary,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      siteName: "Ruchita Potamsetti",
+      title,
+      description: study.summary,
+      images: [{ url: study.shareImage, width: 1200, height: 630, alt: `${study.title}: ${study.area}` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: study.summary,
+      images: [study.shareImage],
+    },
   };
 }
 

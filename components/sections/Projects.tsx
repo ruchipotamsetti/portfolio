@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import DemoVideo from "@components/ui/DemoVideo";
 import { useCallback, useRef } from "react";
 import type { JSX } from "react";
 import { otherWork, projectsData } from "@content/portfolio";
 import { usePrefersReducedMotion } from "@hooks/usePrefersReducedMotion";
 import { useScrollTrigger, type ScrollTriggerSetup } from "@hooks/useScrollTrigger";
+import { trackClick } from "@/lib/analytics";
 
 /** Pastel gradient palettes for placeholders, cycled by project index. */
 const PLACEHOLDER_GRADIENTS = [
@@ -158,7 +160,14 @@ export default function Projects(): JSX.Element {
                 style={{ transformStyle: "preserve-3d" }}
               >
                 <div className="relative h-40 w-full overflow-hidden bg-slate-950/50 sm:h-52">
-                  {project.image ? (
+                  {project.video ? (
+                    <DemoVideo
+                      src={project.video.src}
+                      poster={project.video.poster}
+                      label={`${project.title} demo`}
+                      className="absolute inset-0 h-full w-full object-cover object-left-top"
+                    />
+                  ) : project.image ? (
                     <Image
                       src={project.image}
                       alt={`${project.title} screenshot`}
@@ -245,6 +254,7 @@ export default function Projects(): JSX.Element {
                     {project.writeup ? (
                       <Link
                         href={`/projects/${project.writeup}`}
+                        {...trackClick("Write-up open", { project: project.title })}
                         className="project-writeup rounded-full border border-white/20 px-4 py-1.5 text-xs font-semibold text-slate-100 transition hover:border-[var(--nav-hover-color)] hover:text-[var(--nav-hover-color)]"
                       >
                         Read the write-up
@@ -253,6 +263,7 @@ export default function Projects(): JSX.Element {
                     {project.github ? (
                       <a
                         href={project.github}
+                        {...trackClick("Project link", { project: project.title, link: "github" })}
                         target="_blank"
                         rel="noreferrer"
                         className="rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--nav-hover-color)] transition hover:text-slate-100"
@@ -263,6 +274,7 @@ export default function Projects(): JSX.Element {
                     {project.live ? (
                       <a
                         href={project.live}
+                        {...trackClick("Project link", { project: project.title, link: "live" })}
                         target="_blank"
                         rel="noreferrer"
                         className="rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--nav-hover-color)] transition hover:text-slate-100"
@@ -292,6 +304,7 @@ export default function Projects(): JSX.Element {
                     {item.github ? (
                       <a
                         href={item.github}
+                        {...trackClick("Project link", { project: item.title, link: "github" })}
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`${item.title} on GitHub`}
@@ -303,6 +316,7 @@ export default function Projects(): JSX.Element {
                     {item.live ? (
                       <a
                         href={item.live}
+                        {...trackClick("Project link", { project: item.title, link: "live" })}
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`${item.title} live site`}

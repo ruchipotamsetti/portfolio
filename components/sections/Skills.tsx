@@ -71,7 +71,7 @@ export default function Skills(): JSX.Element {
         {/* Soft glow backdrop */}
         <div className="skills-peeking-glow absolute inset-[-30%] rounded-full" />
         <Image
-          src="/character/peeking.png"
+          src="/character/peeking.webp"
           alt="Peeking character"
           width={256}
           height={400}

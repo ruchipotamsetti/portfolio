@@ -46,7 +46,16 @@ export interface CaseStudy {
   readonly tools: readonly string[];
   readonly github?: string;
   readonly live?: string;
-  readonly media: { readonly src: string; readonly alt: string; readonly width: number; readonly height: number };
+  readonly media: {
+    readonly src: string;
+    readonly alt: string;
+    readonly width: number;
+    readonly height: number;
+    /** Optional demo video; `src` above is then its poster image. */
+    readonly video?: string;
+  };
+  /** Image used when the page is shared (1200 × 630). */
+  readonly shareImage: string;
   readonly sections: readonly CaseStudySection[];
   /** Character pose shown next to the closing section. */
   readonly closingDoodle: string;
@@ -67,11 +76,13 @@ export const caseStudies: readonly CaseStudy[] = [
     tools: ["Python", "Apache Kafka", "Redis", "scikit-learn", "Streamlit", "Docker", "pytest"],
     github: "https://github.com/ruchipotamsetti/StreamRank",
     media: {
-      src: "/streamrank_demo.gif",
+      src: "/projects/streamrank-demo-poster.webp",
       alt: "StreamRank demo: picking a user, clicking titles and watching the recommendations update",
-      width: 1126,
-      height: 540,
+      width: 1280,
+      height: 614,
+      video: "/projects/streamrank-demo.mp4",
     },
+    shareImage: "/og/streamrank.png",
     sections: [
       {
         id: "what-it-does",
@@ -222,7 +233,7 @@ export const caseStudies: readonly CaseStudy[] = [
         ],
       },
     ],
-    closingDoodle: "/character/new_idea.png",
+    closingDoodle: "/character/new_idea.webp",
   },
   {
     slug: "jobyoink",
@@ -243,6 +254,7 @@ export const caseStudies: readonly CaseStudy[] = [
       width: 1560,
       height: 1358,
     },
+    shareImage: "/og/jobyoink.png",
     sections: [
       {
         id: "why",
@@ -373,7 +385,7 @@ export const caseStudies: readonly CaseStudy[] = [
         ],
       },
     ],
-    closingDoodle: "/character/new_idea.png",
+    closingDoodle: "/character/new_idea.webp",
   },
 ];
 

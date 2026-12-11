@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { JSX, ReactNode } from "react";
+import DemoVideo from "@components/ui/DemoVideo";
 import type { Block, CaseStudy, CaseStudySection } from "@content/caseStudies";
+import { trackClick } from "@/lib/analytics";
 
 /** Renders `backtick` spans as inline code; everything else as plain text. */
 function withCode(text: string): ReactNode[] {
@@ -141,7 +143,6 @@ function SectionHeading({ section, doodle }: { section: CaseStudySection; doodle
  */
 export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps): JSX.Element {
   const lastSection = study.sections.length - 1;
-  const isGif = study.media.src.endsWith(".gif");
 
   const [view, setView] = useState<View>("article");
   const [index, setIndex] = useState(0);
@@ -274,12 +275,24 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-3">
             {study.github ? (
-              <a href={study.github} target="_blank" rel="noreferrer" className="cs-button">
+              <a
+                href={study.github}
+                target="_blank"
+                rel="noreferrer"
+                className="cs-button"
+                {...trackClick("Project link", { project: study.title, link: "github", location: "write-up" })}
+              >
                 Code on GitHub ↗
               </a>
             ) : null}
             {study.live ? (
-              <a href={study.live} target="_blank" rel="noreferrer" className="cs-button">
+              <a
+                href={study.live}
+                target="_blank"
+                rel="noreferrer"
+                className="cs-button"
+                {...trackClick("Project link", { project: study.title, link: "live", location: "write-up" })}
+              >
                 Try it live ↗
               </a>
             ) : null}
@@ -289,7 +302,12 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
             <button type="button" aria-pressed={view === "article"} onClick={() => changeView("article")}>
               Article
             </button>
-            <button type="button" aria-pressed={view === "slides"} onClick={() => changeView("slides")}>
+            <button
+              type="button"
+              aria-pressed={view === "slides"}
+              onClick={() => changeView("slides")}
+              {...trackClick("Slides view", { project: study.title })}
+            >
               Slides
             </button>
           </div>
@@ -299,16 +317,25 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
       {view === "article" ? (
         <>
           <figure className="cs-media">
-            <Image
-              src={study.media.src}
-              alt={study.media.alt}
-              width={study.media.width}
-              height={study.media.height}
-              sizes="(min-width: 768px) 48rem, 100vw"
-              priority
-              unoptimized={isGif}
-              className="h-auto w-full"
-            />
+            {study.media.video ? (
+              <DemoVideo
+                src={study.media.video}
+                poster={study.media.src}
+                label={study.media.alt}
+                controls
+                className="block h-auto w-full"
+              />
+            ) : (
+              <Image
+                src={study.media.src}
+                alt={study.media.alt}
+                width={study.media.width}
+                height={study.media.height}
+                sizes="(min-width: 768px) 48rem, 100vw"
+                priority
+                className="h-auto w-full"
+              />
+            )}
           </figure>
 
           <nav className="cs-toc" aria-label="On this page">
@@ -357,16 +384,25 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
                 <div className="cs-section !mt-0">
                   <h2>Overview</h2>
                   <figure className="cs-media !mt-4">
-                    <Image
-                      src={study.media.src}
-                      alt={study.media.alt}
-                      width={study.media.width}
-                      height={study.media.height}
-                      sizes="(min-width: 1024px) 60rem, 100vw"
-                      priority
-                      unoptimized={isGif}
-                      className="h-auto max-h-[46vh] w-full object-contain"
-                    />
+                    {study.media.video ? (
+                      <DemoVideo
+                        src={study.media.video}
+                        poster={study.media.src}
+                        label={study.media.alt}
+                        controls
+                        className="block h-auto max-h-[46vh] w-full object-contain"
+                      />
+                    ) : (
+                      <Image
+                        src={study.media.src}
+                        alt={study.media.alt}
+                        width={study.media.width}
+                        height={study.media.height}
+                        sizes="(min-width: 1024px) 60rem, 100vw"
+                        priority
+                        className="h-auto max-h-[46vh] w-full object-contain"
+                      />
+                    )}
                   </figure>
                   <p className="cs-p">In these slides:</p>
                   <ul className="cs-deck-contents">

@@ -18,6 +18,8 @@ export interface ProjectSummary {
   readonly highlights: readonly string[];
   readonly tools: readonly string[];
   readonly image?: string;
+  /** Short demo video, played muted on a loop instead of an image. */
+  readonly video?: { readonly src: string; readonly poster: string };
   /** Character doodle shown instead of a screenshot when there's nothing to show. */
   readonly doodle?: string;
   readonly github?: string;
@@ -93,19 +95,19 @@ export const heroContent: HeroContent = {
   ],
   availability: "Open to full-time software engineering roles",
   characters: [
-    "/character/coding.png",
-    "/character/debugging.png",
-    "/character/deploying.png",
-    "/character/drinking_coffee.png",
-    "/character/excited.png",
-    "/character/excited_about_new_feature.png",
-    "/character/explaining_code.png",
-    "/character/in_the_zone.png",
-    "/character/new_idea.png",
-    "/character/thinking_2.png",
-    "/character/video_call.png",
-    "/character/waving.png",
-    "/character/working_on_whiteboard.png",
+    "/character/coding.webp",
+    "/character/debugging.webp",
+    "/character/deploying.webp",
+    "/character/drinking_coffee.webp",
+    "/character/excited.webp",
+    "/character/excited_about_new_feature.webp",
+    "/character/explaining_code.webp",
+    "/character/in_the_zone.webp",
+    "/character/new_idea.webp",
+    "/character/thinking_2.webp",
+    "/character/video_call.webp",
+    "/character/waving.webp",
+    "/character/working_on_whiteboard.webp",
   ],
   resume: "/Ruchita_Potamsetti_Resume.pdf",
   socials: [
@@ -190,7 +192,7 @@ export const projectsData: ProjectSummary[] = [
       "Raised Kafka-to-Redis throughput from 2,100–3,300 to about 4,800 events/s by batching writes into Redis pipelines.",
     ],
     tools: ["Python", "Apache Kafka", "Redis", "scikit-learn", "Docker"],
-    image: "/streamrank_demo.gif",
+    video: { src: "/projects/streamrank-demo.mp4", poster: "/projects/streamrank-demo-poster.webp" },
     github: "https://github.com/ruchipotamsetti/StreamRank",
     writeup: "streamrank",
   },
@@ -222,7 +224,7 @@ export const projectsData: ProjectSummary[] = [
       "Built with Claude Code and verified with tests and Postman.",
     ],
     tools: ["Python", "FastAPI", "MongoDB", "pytest", "HL7 FHIR"],
-    doodle: "/character/working_on_whiteboard.png",
+    doodle: "/character/working_on_whiteboard.webp",
   },
   {
     title: "Bean Journal",
@@ -293,17 +295,17 @@ export const workHabits: WorkHabit[] = [
   {
     title: "I ask before I build.",
     body: "At Intersect I went back to my tech lead twice before writing any code. That caught a FHIR version mismatch and a DELETE endpoint in the brief that couldn't have worked as written.",
-    doodle: "/character/thinking_2.png",
+    doodle: "/character/thinking_2.webp",
   },
   {
     title: "I check that it works, then I try to break it.",
     body: "The DeviceAssociation API has 176 tests. To find out whether they were any good, I ran a mutation check: 6 bugs were injected on purpose, and the tests caught every one.",
-    doodle: "/character/debugging.png",
+    doodle: "/character/debugging.webp",
   },
   {
     title: "I use AI tools, and I check their work.",
     body: "I build with Claude Code and GitHub Copilot. When Claude Code suggested performance changes for StreamRank, I kept them only after 11 equivalence tests showed the recommendations hadn't changed and repeated benchmarks showed the speedup was real.",
-    doodle: "/character/explaining_code.png",
+    doodle: "/character/explaining_code.webp",
   },
 ];
 

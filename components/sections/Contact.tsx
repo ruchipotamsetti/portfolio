@@ -6,6 +6,7 @@ import type { JSX } from "react";
 import { contactDetails, heroContent } from "@content/portfolio";
 import { usePrefersReducedMotion } from "@hooks/usePrefersReducedMotion";
 import { useScrollTrigger, type ScrollTriggerSetup } from "@hooks/useScrollTrigger";
+import { trackClick } from "@/lib/analytics";
 
 /**
  * Contact closes the page: what Ruchita is looking for and how to reach her.
@@ -166,7 +167,7 @@ export default function Contact(): JSX.Element {
           <div className="relative mx-auto mb-6 h-24 w-24 sm:h-28 sm:w-28">
             <div className="doodle-bubble absolute inset-[-6%] rounded-full" />
             <Image
-              src="/character/waving.png"
+              src="/character/waving.webp"
               alt=""
               fill
               sizes="7rem"
@@ -186,6 +187,7 @@ export default function Contact(): JSX.Element {
             <a
               className="contact-send-btn inline-flex items-center justify-center rounded-full bg-slate-50 px-7 py-3.5 text-sm font-semibold text-slate-900 shadow-lg transition hover:bg-white"
               href={`mailto:${contactDetails.emailRaw}`}
+              {...trackClick("Email link", { location: "contact" })}
             >
               Send an email
             </a>
@@ -193,6 +195,7 @@ export default function Contact(): JSX.Element {
               type="button"
               className="contact-copy-btn inline-flex items-center justify-center rounded-full border border-white/15 bg-transparent px-7 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-white/30 hover:text-white"
               onClick={handleCopy}
+              {...trackClick("Copy email")}
             >
               {copied ? "Copied!" : "Copy email address"}
             </button>
@@ -207,6 +210,7 @@ export default function Contact(): JSX.Element {
             <a
               key={social.href}
               href={social.href}
+              {...trackClick("Social link", { site: social.label.toLowerCase(), location: "contact" })}
               target="_blank"
               rel="noreferrer"
               aria-label={social.label}
@@ -218,6 +222,7 @@ export default function Contact(): JSX.Element {
           <a
             href={heroContent.resume}
             download="Ruchita_Potamsetti_Resume.pdf"
+            {...trackClick("Resume download", { location: "contact" })}
             className="contact-social flex h-10 items-center justify-center rounded-full border border-white/15 px-5 text-slate-300 transition hover:text-[var(--nav-hover-color)]"
           >
             <span className="text-xs font-semibold">Resume</span>
