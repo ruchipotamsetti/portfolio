@@ -46,7 +46,7 @@ export default function Header(): JSX.Element {
   return (
     <header className="site-header wrap">
       <Link href="/" className="wordmark">
-        {heroContent.name}
+        RUCHITA.
       </Link>
       <nav className="nav-links" aria-label="Sections">
         {NAVIGATION_ITEMS.map((item) => (
