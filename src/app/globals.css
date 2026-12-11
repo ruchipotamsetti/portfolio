@@ -56,7 +56,7 @@
   --tile-border-alpha: 0.6;
   --chip-alpha: 0.32;
   --cursor-dot: #121829;
-  --cursor-ring: rgba(18, 24, 41, 0.3);
+  --cursor-ring: rgba(18, 24, 41, 0.45);
   color-scheme: light;
 }
 
@@ -89,7 +89,8 @@ html,
 body {
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden turns body into a scroll box and breaks the sticky header */
+  overflow-x: clip;
 }
 
 body {
@@ -187,15 +188,29 @@ a:hover { color: var(--accent-hover); }
 /* ══════════════════════════════════════════════════════════════════════
    HEADER AND FOOTER
    ══════════════════════════════════════════════════════════════════════ */
+/* Full-width bar that stays at the top of the window while the page scrolls */
+.site-header-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms ease;
+}
+.site-header-bar[data-scrolled="true"] { border-bottom-color: var(--border); }
 .site-header {
   padding-top: 24px;
   padding-bottom: 24px;
+  transition: padding 200ms ease;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
 }
+.site-header-bar[data-scrolled="true"] .site-header { padding-top: 12px; padding-bottom: 12px; }
 .wordmark { font-size: 17px; font-weight: 700; color: var(--text); }
 .wordmark:hover { color: var(--text); }
 .nav-links {
@@ -282,7 +297,8 @@ a:hover { color: var(--accent-hover); }
 /* ══════════════════════════════════════════════════════════════════════
    SECTIONS
    ══════════════════════════════════════════════════════════════════════ */
-.section { padding-top: 32px; padding-bottom: 88px; scroll-margin-top: 16px; }
+/* Leaves room for the sticky header when a nav link scrolls to a section */
+.section { padding-top: 32px; padding-bottom: 88px; scroll-margin-top: 64px; }
 .section-title { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
 .section-lead { margin: 10px 0 0; font-size: 17px; color: var(--muted); max-width: 60ch; }
 .subsection-title { margin: 56px 0 0; font-size: 22px; font-weight: 700; }
@@ -437,7 +453,10 @@ a:hover { color: var(--accent-hover); }
    SMALL SCREENS
    ══════════════════════════════════════════════════════════════════════ */
 @media (max-width: 720px) {
+  .site-header { row-gap: 8px; }
   .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 12px; margin-left: 0; }
+  /* The sticky header has two rows here, so sections need more room above them */
+  .section { scroll-margin-top: 112px; }
   .hero { padding-top: 32px; padding-bottom: 72px; }
   .section { padding-bottom: 72px; }
 }
@@ -471,7 +490,15 @@ a:hover { color: var(--accent-hover); }
   transform: translate(-50%, -50%);
 }
 .custom-cursor-dot { width: 8px; height: 8px; background-color: var(--cursor-dot); z-index: 9999; }
-.custom-cursor-ring { width: 36px; height: 36px; border: 1.5px solid var(--cursor-ring); z-index: 9998; }
+.custom-cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--cursor-ring);
+  z-index: 9998;
+  transition: border-color 250ms ease, border-width 250ms ease;
+}
+/* Ring around a link or button under the pointer */
+.custom-cursor-ring.is-hovering { border-color: var(--accent); border-width: 2px; }
 
 @media (pointer: coarse), (hover: none) {
   .custom-cursor-dot,
@@ -574,6 +601,10 @@ a:hover { color: var(--accent-hover); }
 .cs-toc a:hover { color: var(--cs-accent); }
 
 .cs-section { margin-top: 3.5rem; scroll-margin-top: 6rem; }
+/* Phones: the sticky header has two rows, so leave more room above */
+@media (max-width: 720px) {
+  .cs-section { scroll-margin-top: 140px; }
+}
 .cs-section h2 {
   font-size: 1.6rem;
   line-height: 1.2;

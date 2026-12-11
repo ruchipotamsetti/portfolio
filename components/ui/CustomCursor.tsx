@@ -8,7 +8,9 @@ import { usePrefersReducedMotion } from "@hooks/usePrefersReducedMotion";
 /**
  * CustomCursor renders a small filled dot and a larger transparent ring that
  * follow the pointer with slight GSAP-driven lag (quickTo). On hover over
- * interactive elements the dot scales up and adopts the accent color.
+ * interactive elements the dot hides and the ring grows in the accent color.
+ * All colors come from CSS variables in globals.css, so the cursor stays
+ * visible in both the light and dark themes.
  *
  * Hidden automatically on touch/coarse-pointer devices and when the user
  * prefers reduced motion — both via CSS media queries in globals.css.
@@ -58,11 +60,10 @@ export default function CustomCursor(): JSX.Element {
           duration: 0.2,
           overwrite: "auto",
         });
+        /* Colors come from CSS (.is-hovering), so they follow the current theme */
+        ring.classList.add("is-hovering");
         gsap.to(ring, {
           scale: 1.8,
-          borderColor: "var(--nav-hover-color)",
-          borderWidth: "2px",
-          opacity: 0.6,
           duration: 0.25,
           overwrite: "auto",
         });
@@ -87,11 +88,9 @@ export default function CustomCursor(): JSX.Element {
           duration: 0.2,
           overwrite: "auto",
         });
+        ring.classList.remove("is-hovering");
         gsap.to(ring, {
           scale: 1,
-          borderColor: "rgba(255,255,255,0.2)",
-          borderWidth: "1.5px",
-          opacity: 1,
           duration: 0.25,
           overwrite: "auto",
         });
