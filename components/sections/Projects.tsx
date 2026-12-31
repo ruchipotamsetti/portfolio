@@ -58,7 +58,7 @@ function CardMedia({ project }: { readonly project: ProjectSummary }): ReactNode
         src={project.video.src}
         poster={project.video.poster}
         label={`${project.title} demo`}
-        className={project.video.centered ? "pframe-media" : "pframe-media pframe-media-top-left"}
+        className={project.video.centered ? "pframe-media pframe-media-top" : "pframe-media pframe-media-top-left"}
       />
     );
   }
