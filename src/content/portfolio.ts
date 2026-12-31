@@ -42,13 +42,16 @@ export interface ProjectSummary {
   readonly tools: readonly string[];
   readonly image?: string;
   /** Short demo video, played muted on a loop instead of an image. */
-  readonly video?: { readonly src: string; readonly poster: string };
+  /** Demo video. Shown pinned to the top-left corner unless `centered` is set. */
+  readonly video?: { readonly src: string; readonly poster: string; readonly centered?: boolean };
   /** Character doodle shown instead of a screenshot when there's nothing to show. */
   readonly doodle?: string;
   readonly github?: string;
   readonly live?: string;
   /** Label for the live link's main button, when there's no write-up (for example "Try it live"). */
   readonly liveLabel?: string;
+  /** Chrome Web Store page, for browser extensions. */
+  readonly store?: string;
   /** Slug of the write-up at /projects/[slug], if there is one. */
   readonly writeup?: string;
 }
@@ -219,16 +222,17 @@ export const projectsData: ProjectSummary[] = [
     title: "JobYoink",
     tone: "orc",
     area: "Frontend and product",
-    status: "in progress",
     description:
       "A Chrome extension that copies a job posting's details and description in one click, ready to paste into Claude or ChatGPT.",
     highlights: [
+      "Published on the Chrome Web Store",
       "Works on six job sites that each hide details in a different place",
       "Plain JavaScript, no servers, no network requests",
     ],
     tools: ["JavaScript", "Chrome Extension", "Manifest V3"],
     image: "/jobyoink.webp",
     github: "https://github.com/ruchipotamsetti/jobyoink",
+    store: "https://chromewebstore.google.com/detail/ikdnfoolhpimkopiblhmphjgkihimllp",
     writeup: "jobyoink",
   },
   {
@@ -248,20 +252,23 @@ export const projectsData: ProjectSummary[] = [
     liveLabel: "Try it live",
   },
   {
-    title: "Bean Journal",
+    title: "Year End Notes",
     tone: "hon",
     area: "Full-stack",
-    status: "in progress",
     description:
-      "A coffee journal with a recipe matcher that suggests drinks you can make with what you already own.",
+      "Make a jar, share the link, and friends and family leave you notes with doodles and stickers. The jar stays sealed until midnight on New Year's, in your own time zone.",
     highlights: [
-      "Scores recipes out of 100 and shows why each one matched",
-      "Every API route is scoped to the signed-in user",
+      "14 jars and 31 notes since it went live on December 26",
+      "Built with Claude from my idea. I set the art direction and tested it hands-on.",
     ],
-    tools: ["Next.js", "TypeScript", "Supabase Auth", "PostgreSQL", "Prisma"],
-    image: "/bean-journal.png",
-    github: "https://github.com/ruchipotamsetti/bean-journal",
-    live: "https://my-bean-journal.vercel.app/",
+    tools: ["Next.js", "Supabase", "Google sign-in", "Vercel"],
+    video: {
+      src: "/projects/yearendnotes-demo.mp4",
+      poster: "/projects/yearendnotes-demo-poster.webp",
+      centered: true,
+    },
+    live: "https://yearendnotes.vercel.app/",
+    liveLabel: "Visit the site",
   },
 ];
 
@@ -269,6 +276,14 @@ export const projectsData: ProjectSummary[] = [
  * Smaller and earlier projects, listed compactly under the featured work.
  */
 export const otherWork: OtherWorkItem[] = [
+  {
+    title: "Bean Journal",
+    tone: "hon",
+    note: "A coffee journal with a recipe matcher that suggests drinks you can make with what you already own. In progress.",
+    tools: ["Next.js", "TypeScript", "Supabase Auth", "PostgreSQL", "Prisma"],
+    github: "https://github.com/ruchipotamsetti/bean-journal",
+    live: "https://my-bean-journal.vercel.app/",
+  },
   {
     title: "MediConnect",
     tone: "orc",

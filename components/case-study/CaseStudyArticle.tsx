@@ -293,7 +293,7 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
                 className="cs-button"
                 {...trackClick("Project link", { project: study.title, link: "live", location: "write-up" })}
               >
-                Try it live ↗
+                {study.liveLabel ?? "Try it live"} ↗
               </a>
             ) : null}
           </div>

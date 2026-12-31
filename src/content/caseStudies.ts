@@ -46,6 +46,8 @@ export interface CaseStudy {
   readonly tools: readonly string[];
   readonly github?: string;
   readonly live?: string;
+  /** Button text for the live link. Defaults to "Try it live". */
+  readonly liveLabel?: string;
   readonly media: {
     readonly src: string;
     readonly alt: string;
@@ -244,10 +246,12 @@ export const caseStudies: readonly CaseStudy[] = [
     facts: [
       { label: "Role", value: "Solo project" },
       { label: "Built", value: "December 2026" },
-      { label: "Status", value: "Version 1.3.0, Chrome Web Store submission in progress" },
+      { label: "Status", value: "Version 1.3.1, published on the Chrome Web Store" },
     ],
     tools: ["JavaScript", "Chrome Extension", "Manifest V3", "HTML", "CSS"],
     github: "https://github.com/ruchipotamsetti/jobyoink",
+    live: "https://chromewebstore.google.com/detail/ikdnfoolhpimkopiblhmphjgkihimllp",
+    liveLabel: "Get it on the Chrome Web Store",
     media: {
       src: "/projects/jobyoink-popup.webp",
       alt: "The JobYoink popup in light and dark mode, showing a Software Engineer job at Baseten with its details",
@@ -377,7 +381,6 @@ export const caseStudies: readonly CaseStudy[] = [
           {
             kind: "list",
             items: [
-              "Publish it on the Chrome Web Store.",
               "Test LinkedIn and Indeed with a signed-in browser.",
               "Add Firefox support.",
             ],

@@ -37,6 +37,12 @@ export const PlayIcon = (): JSX.Element => (
     <path d="m10 8.5 5 3.5-5 3.5z" />
   </svg>
 );
+export const StoreIcon = (): JSX.Element => (
+  <svg {...iconProps}>
+    <path d="M4 8h16l-1.5 11a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7z" />
+    <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+  </svg>
+);
 export const OutIcon = (): JSX.Element => (
   <svg {...iconProps} width={14} height={14}>
     <path d="M7 17 17 7" />
@@ -52,7 +58,7 @@ function CardMedia({ project }: { readonly project: ProjectSummary }): ReactNode
         src={project.video.src}
         poster={project.video.poster}
         label={`${project.title} demo`}
-        className="pframe-media pframe-media-top-left"
+        className={project.video.centered ? "pframe-media" : "pframe-media pframe-media-top-left"}
       />
     );
   }
@@ -76,7 +82,7 @@ function ProjectCard({ project }: { readonly project: ProjectSummary }): JSX.Ele
     <article className={`pcard t-${project.tone}`}>
       <div className="pframe">
         <CardMedia project={project} />
-        {project.live && !project.writeup ? (
+        {project.live && !project.writeup && !project.video ? (
           <a
             href={project.live}
             target="_blank"
@@ -125,6 +131,20 @@ function ProjectCard({ project }: { readonly project: ProjectSummary }): JSX.Ele
             >
               <PlayIcon />
               {project.liveLabel}
+              <OutIcon />
+            </a>
+          ) : null}
+          {project.store ? (
+            <a
+              href={project.store}
+              target="_blank"
+              rel="noreferrer"
+              className="pbtn pbtn-line"
+              {...trackClick("Project link", { project: project.title, link: "store" })}
+            >
+              <StoreIcon />
+              Chrome Web Store
+              <OutIcon />
             </a>
           ) : null}
           {project.github ? (
