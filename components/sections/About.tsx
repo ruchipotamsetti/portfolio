@@ -3,9 +3,9 @@
 import Link from "next/link";
 import type { JSX } from "react";
 import PondCanvas from "@components/pond/PondCanvas";
-import { habits, path } from "@content/portfolio";
+import { habits } from "@content/portfolio";
 
-/** Who Ruchita is as an engineer, where she has worked, how she works, and one lily that closes and opens when pressed. */
+/** Who Ruchita is as an engineer, how she works, and one lily that closes and opens when pressed. */
 export default function About(): JSX.Element {
   return (
     <div className="column about">
@@ -31,23 +31,8 @@ export default function About(): JSX.Element {
           , which suggests coffee drinks I can make with what I already have.
         </p>
         <p>When I am not working, I make art and binge-watch crime series.</p>
+        <p>My daily game stack: Krillion, Wordle and Flickle.</p>
       </div>
-      <section className="path">
-        <h2 className="script-small">Work so far</h2>
-        <ul>
-          {path.map((stop) => (
-            <li key={stop.role + stop.when}>
-              <span>
-                {stop.role}, {stop.place}
-              </span>
-              <span className="quiet">{stop.when}</span>
-            </li>
-          ))}
-        </ul>
-        <Link className="resume" href="/experience">
-          What I built at each one
-        </Link>
-      </section>
       <h2 className="script-small">Habits</h2>
       <section className="habits">
         {habits.map((habit) => (

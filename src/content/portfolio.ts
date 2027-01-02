@@ -222,14 +222,6 @@ export const schools: readonly string[] = [
   "B.E. in Computer Engineering, Savitribai Phule Pune University, 2018 to 2022",
 ];
 
-/** The short version of `jobs`, for the About page. */
-export const path: readonly { readonly role: string; readonly place: string; readonly when: string }[] = [
-  { role: "Technical Lead", place: "Intersect Healthcare Systems", when: "2026 to now" },
-  { role: "Software Engineer Intern", place: "University of Florida, Sun Lab", when: "2026" },
-  { role: "Graduate Student Assistant", place: "University of Florida, Sun Lab", when: "2025" },
-  { role: "Software Engineer", place: "Ness Digital Engineering", when: "2023 to 2024" },
-];
-
 /** How Ruchita works, each one backed by something she did. */
 export const habits: readonly { readonly title: string; readonly body: string }[] = [
   {
