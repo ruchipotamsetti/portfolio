@@ -26,7 +26,7 @@ export const socials: readonly SocialLink[] = [
 export const sections = [
   { name: "Projects", href: "/projects", note: "Things I built, mostly to make my days easier" },
   { name: "Experience", href: "/experience", note: "Where I have worked and what I built there" },
-  { name: "About", href: "/about", note: "Painting, movies and crime shows" },
+  { name: "About", href: "/about", note: "How I got here, and how I work" },
 ] as const;
 
 export interface Project {
@@ -220,6 +220,14 @@ export const jobs: readonly Job[] = [
 export const schools: readonly string[] = [
   "M.S. in Computer Science, University of Florida, 2024 to 2026",
   "B.E. in Computer Engineering, Savitribai Phule Pune University, 2018 to 2022",
+];
+
+/** The short version of `jobs`, for the About page. */
+export const path: readonly { readonly role: string; readonly place: string; readonly when: string }[] = [
+  { role: "Technical Lead", place: "Intersect Healthcare Systems", when: "2026 to now" },
+  { role: "Software Engineer Intern", place: "University of Florida, Sun Lab", when: "2026" },
+  { role: "Graduate Student Assistant", place: "University of Florida, Sun Lab", when: "2025" },
+  { role: "Software Engineer", place: "Ness Digital Engineering", when: "2023 to 2024" },
 ];
 
 /** How Ruchita works, each one backed by something she did. */

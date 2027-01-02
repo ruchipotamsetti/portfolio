@@ -18,7 +18,7 @@ export interface PondOptions extends PondScene {
   readonly dpr?: number;
   /** The lily under the pointer, or -1. */
   readonly onNear?: (lily: number) => void;
-  /** The visitor is moving over the pond or pressed it. Called often while they move. */
+  /** The visitor is moving over the pond or pressing it. Called again and again while they do. */
   readonly onTouch?: () => void;
   /** The browser took the drawing context away. */
   readonly onLost?: () => void;

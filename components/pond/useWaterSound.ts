@@ -14,12 +14,12 @@ const LOOP_LENGTH = 20.7;
 
 const VOLUME = 0.6;
 /** How long the water plays when the sound is turned on, before it fades. */
-const WELCOME_SECONDS = 10;
-/** How long it keeps playing after the last touch, before it fades. */
-const LINGER_SECONDS = 4;
+const WELCOME_SECONDS = 5;
+/** How long a pause still counts as the same touch, so the water doesn't stutter. */
+const PAUSE_SECONDS = 0.5;
 /** How gently it rises and fades. Each takes about three times this, in seconds. */
 const RISE = 0.25;
-const FADE = 1;
+const FADE = 0.35;
 
 interface Water {
   readonly audio: AudioContext;
@@ -40,8 +40,8 @@ async function startLoop({ audio, volume }: Water, length: number): Promise<void
 
 /**
  * Water sounds for the pond. Nothing loads or plays until the visitor turns the
- * sound on. It then plays for a few seconds and fades to silence, and comes back
- * whenever they touch the pond.
+ * sound on. It then plays for a few seconds and fades to silence. After
+ * that it plays only for as long as they are touching the pond.
  */
 export function useWaterSound() {
   const [on, setOn] = useState(false);
@@ -124,8 +124,8 @@ export function useWaterSound() {
       });
   }, [fade, play]);
 
-  /** Call whenever the visitor touches the pond. */
-  const touch = useCallback(() => play(LINGER_SECONDS), [play]);
+  /** Call again and again while the visitor is touching the pond. */
+  const touch = useCallback(() => play(PAUSE_SECONDS), [play]);
 
   return { on, toggle, touch };
 }

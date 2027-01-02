@@ -1,33 +1,58 @@
 "use client";
 
+import Link from "next/link";
 import type { JSX } from "react";
 import PondCanvas from "@components/pond/PondCanvas";
-import { habits } from "@content/portfolio";
+import { habits, path } from "@content/portfolio";
 
-/** Who Ruchita is, how she works, and one lily that closes and opens when pressed. */
+/** Who Ruchita is as an engineer, where she has worked, how she works, and one lily that closes and opens when pressed. */
 export default function About(): JSX.Element {
   return (
     <div className="column about">
       <div>
         <h1 className="script">Hello</h1>
-        <p className="lead">I write software, and I care how it looks and feels.</p>
-        <p>Away from the screen I paint and draw, watch a lot of movies, and follow crime shows to the last clue.</p>
+        <p className="lead">I am a software engineer, and the Technical Lead at Intersect Healthcare.</p>
         <p>
-          Sometimes it all ends up in one place. I made{" "}
-          <a href="https://ruchipotamsetti.github.io/midnight-sale/" target="_blank" rel="noreferrer">
-            The Midnight Sale
-          </a>
-          , a small clay film about a mouse who sells milk by candlelight, and{" "}
-          <a href="https://yearendnotes.vercel.app/" target="_blank" rel="noreferrer">
-            Year End Notes
-          </a>
-          , a jar your friends fill with notes for the new year.
+          We make software for looking after patients at home. One thing I built there is an API that links each
+          monitoring device to the right patient, so every reading goes to the right person.
         </p>
+        <p>
+          I started on the frontend. At Ness, I rebuilt Pearson Test Prep, where people practice for IT, nursing and
+          health exams. Then I did my master&rsquo;s in computer science at the University of Florida, and built tools
+          there for researchers who study tissue.
+        </p>
+        <p>
+          So I have worked on both sides, and I like seeing a thing through, from the data underneath to the screen
+          someone uses. I build things for myself too, like <Link href="/projects/jobyoink">JobYoink</Link>, which
+          copies a job post in one click, and{" "}
+          <a href="https://my-bean-journal.vercel.app/" target="_blank" rel="noreferrer">
+            Bean Journal
+          </a>
+          , which suggests coffee drinks I can make with what I already have.
+        </p>
+        <p>When I am not working, I make art and binge-watch crime series.</p>
       </div>
-      <section className="habits" aria-label="How I work">
+      <section className="path">
+        <h2 className="script-small">Work so far</h2>
+        <ul>
+          {path.map((stop) => (
+            <li key={stop.role + stop.when}>
+              <span>
+                {stop.role}, {stop.place}
+              </span>
+              <span className="quiet">{stop.when}</span>
+            </li>
+          ))}
+        </ul>
+        <Link className="resume" href="/experience">
+          What I built at each one
+        </Link>
+      </section>
+      <h2 className="script-small">Habits</h2>
+      <section className="habits">
         {habits.map((habit) => (
           <div key={habit.title}>
-            <h2>{habit.title}</h2>
+            <h3>{habit.title}</h3>
             <p>{habit.body}</p>
           </div>
         ))}

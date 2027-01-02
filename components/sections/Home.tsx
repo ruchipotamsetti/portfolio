@@ -49,10 +49,7 @@ export default function Home(): JSX.Element {
     const pick = item < 0 ? -1 : order[item];
     rest.forEach((open, i) => water.bloom(i, pick < 0 ? open : i === pick ? 1 : Math.min(open, 0.3)));
     const lily = water.groups.filter((group) => group.lily)[pick];
-    if (lily) {
-      water.ripple(lily.x + lily.ox, lily.y + lily.oy, 0.55);
-      sound.touch();
-    }
+    if (lily) water.ripple(lily.x + lily.ox, lily.y + lily.oy, 0.55);
   };
 
   return (

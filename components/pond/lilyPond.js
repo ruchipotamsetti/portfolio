@@ -1043,10 +1043,21 @@ export function mount(cv, S) {
       ripple(q.x, q.y, 0.8);
       if (h < 0) scare = { x: q.x, y: q.y, t };
     }
-    S.onTouch && S.onTouch();
+    if (S.onTouch) {
+      S.onTouch();
+      up();
+      hold = setInterval(S.onTouch, 200);
+    }
     kick();
   };
+  /* A finger or button held down counts as touching the water, even when it's still */
+  let hold = 0;
+  const up = () => {
+    clearInterval(hold);
+    hold = 0;
+  };
   const lv = () => {
+    up();
     ptr = null;
     lp = null;
     if (near >= 0) {
@@ -1059,6 +1070,7 @@ export function mount(cv, S) {
     host.addEventListener("pointerdown", dn);
     host.addEventListener("pointerleave", lv);
     host.addEventListener("pointercancel", lv);
+    addEventListener("pointerup", up);
   }
   if (S.onLost)
     cv.addEventListener("webglcontextlost", () => {
@@ -1120,6 +1132,8 @@ export function mount(cv, S) {
       host.removeEventListener("pointerdown", dn);
       host.removeEventListener("pointerleave", lv);
       host.removeEventListener("pointercancel", lv);
+      up();
+      removeEventListener("pointerup", up);
       const x = gl.getExtension("WEBGL_lose_context");
       x && x.loseContext();
     },
