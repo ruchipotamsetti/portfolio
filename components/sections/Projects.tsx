@@ -1,15 +1,25 @@
+"use client";
+
 import Image from "next/image";
-import type { JSX } from "react";
-import DemoVideo from "@components/ui/DemoVideo";
+import Link from "next/link";
+import { Fragment, useState, type CSSProperties, type JSX, type ReactNode } from "react";
 import { projects, smallerProjects, type Project } from "@content/portfolio";
 import { trackClick } from "@/lib/analytics";
-import Link from "next/link";
 
-function ProjectLink({ project, link }: { readonly project: Project; readonly link: Project["links"][number] }): JSX.Element {
+interface ProjectLinkProps {
+  readonly project: Project;
+  readonly link: Project["links"][number];
+  /** The picture repeats the first link, so the keyboard skips it. */
+  readonly picture?: boolean;
+  readonly children: ReactNode;
+}
+
+function ProjectLink({ project, link, picture = false, children }: ProjectLinkProps): JSX.Element {
+  const shared = { className: picture ? "panel-shot" : undefined, tabIndex: picture ? -1 : undefined };
   if (link.href.startsWith("/")) {
     return (
-      <Link href={link.href} {...trackClick("Write-up open", { project: project.title })}>
-        {link.label}
+      <Link href={link.href} {...shared} {...trackClick("Write-up open", { project: project.title })}>
+        {children}
       </Link>
     );
   }
@@ -18,95 +28,96 @@ function ProjectLink({ project, link }: { readonly project: Project; readonly li
       href={link.href}
       target="_blank"
       rel="noreferrer"
-      {...trackClick("Project link", { project: project.title, link: link.kind })}
+      {...shared}
+      {...trackClick("Project link", { project: project.title, link: picture ? "picture" : link.kind })}
     >
-      {link.label}
+      {children}
     </a>
   );
 }
 
-function Work({ project }: { readonly project: Project }): JSX.Element {
-  const { picture } = project;
-  const main = project.links[0];
-  const media = picture.video ? (
-    <DemoVideo src={picture.video} poster={picture.src} label={picture.alt} />
-  ) : (
-    <Image src={picture.src} alt={picture.alt} width={1080} height={picture.height} sizes="(max-width: 820px) 100vw, 30vw" />
-  );
-  return (
-    <article className="work">
-      {main.href.startsWith("/") ? (
-        <Link className="shot" href={main.href} style={{ aspectRatio: `1080 / ${picture.height}` }}>
-          {media}
-        </Link>
-      ) : (
-        <a
-          className="shot"
-          href={main.href}
-          target="_blank"
-          rel="noreferrer"
-          style={{ aspectRatio: `1080 / ${picture.height}` }}
-          {...trackClick("Project link", { project: project.title, link: "picture" })}
-        >
-          {media}
-        </a>
-      )}
-      <header>
-        <h2>{project.title}</h2>
-        <span>{project.kind}</span>
-      </header>
-      <p>{project.description}</p>
-      <ul>
-        {project.facts.map((fact) => (
-          <li key={fact}>{fact}</li>
-        ))}
-      </ul>
-      <p className="quiet made">Made with {project.tools.join(", ")}</p>
-      <p className="links">
-        {project.links.map((link) => (
-          <ProjectLink key={link.href} project={project} link={link} />
-        ))}
-      </p>
-    </article>
-  );
-}
-
-/** Two columns of work, each with its picture, a few facts and its links. */
+/**
+ * A painted folding screen: one pond runs across every panel, and one panel is
+ * open at a time. Pointing, tapping or tabbing to a panel opens it. On narrow
+ * screens the panels stack. Sizes and the painting are in globals.css.
+ */
 export default function Projects(): JSX.Element {
+  const [open, setOpen] = useState(0);
+
   return (
     <>
       <h1 className="sr-only">Projects</h1>
-      <div className="wall">
-        {[0, 1].map((column) => (
-          <div key={column}>
-            {projects
-              .filter((_, i) => i % 2 === column)
-              .map((project) => (
-                <Work key={project.title} project={project} />
-              ))}
-          </div>
-        ))}
-      </div>
-      <section className="smaller">
-        <h2 className="script-small">Smaller things</h2>
-        <div>
-          {smallerProjects.map((project) => (
-            <div key={project.title}>
-              <h3>
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  {...trackClick("Project link", { project: project.title, link: "smaller" })}
+      <div className="screen">
+        <div className="panels">
+          {projects.map((project, i) => {
+            const { title, line, links, picture } = project;
+            return (
+              <section
+                key={title}
+                className={i === open ? "panel is-open" : "panel"}
+                aria-label={title}
+                /* Where the panel sits, so its piece of the painting lines up with the others */
+                style={{ "--before": i, "--past-open": i > open ? 1 : 0 } as CSSProperties}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse") setOpen(i);
+                }}
+              >
+                <button
+                  type="button"
+                  className="panel-name"
+                  aria-expanded={i === open}
+                  aria-controls={`panel-${i}`}
+                  onClick={() => setOpen(i)}
+                  onFocus={() => setOpen(i)}
                 >
-                  {project.title}
-                </a>
-              </h3>
-              <p>{project.note}</p>
-            </div>
-          ))}
+                  <span>{title}</span>
+                </button>
+                <div id={`panel-${i}`} className="panel-inside">
+                  <ProjectLink project={project} link={links[0]} picture>
+                    <Image
+                      src={picture.src}
+                      alt={picture.alt}
+                      width={picture.width}
+                      height={picture.height}
+                      sizes="(max-width: 820px) 92vw, 420px"
+                      style={{ objectPosition: picture.focus }}
+                    />
+                  </ProjectLink>
+                  <div>
+                    <h2>{title}</h2>
+                    <p>{line}</p>
+                    <p className="links">
+                      {links.map((link) => (
+                        <ProjectLink key={link.href} project={project} link={link}>
+                          {link.label}
+                        </ProjectLink>
+                      ))}
+                    </p>
+                  </div>
+                </div>
+              </section>
+            );
+          })}
         </div>
-      </section>
+      </div>
+      <p className="smaller">
+        Smaller things:{" "}
+        {smallerProjects.map((project, i) => (
+          <Fragment key={project.title}>
+            {i > 0 && ", and "}
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noreferrer"
+              {...trackClick("Project link", { project: project.title, link: "smaller" })}
+            >
+              {project.title}
+            </a>
+            , {project.note}
+          </Fragment>
+        ))}
+        .
+      </p>
     </>
   );
 }

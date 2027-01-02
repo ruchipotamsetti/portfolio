@@ -190,71 +190,143 @@ a:hover { text-decoration-thickness: 2px; }
 /* ══════════════════════════════════════════════════════════════════════
    PROJECTS
    ══════════════════════════════════════════════════════════════════════ */
-.wall {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
-  align-items: start;
+/* A folding screen. Every panel shows its own piece of one painting, which is
+   as large as the whole screen and stays still while the panels move. */
+.screen {
+  container-type: inline-size;
+  --beige: #f7f4d5; /* the panels stay dark by day and by night */
+  --shade: 10, 51, 35;
+  --painting: url("/projects/screen-day.webp");
+  --painting-phone: url("/projects/screen-day-phone.webp");
 }
-.wall > div {
+[data-theme="dark"] .screen {
+  --shade: 5, 30, 21;
+  --painting: url("/projects/screen-night.webp");
+  --painting-phone: url("/projects/screen-night-phone.webp");
+}
+.panels {
+  --gap: 10px;
+  --shut: clamp(60px, 10.85cqw, 94px);
+  --open: calc(100cqw - 4 * (var(--shut) + var(--gap)));
+  --tall: clamp(460px, 100svh - 150px, 580px);
+  --move: 0.9s cubic-bezier(0.3, 0.1, 0.2, 1);
   display: flex;
-  flex-direction: column;
-  gap: 44px;
+  gap: var(--gap);
+  height: var(--tall);
 }
-.shot {
-  display: block;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  transition: opacity 0.5s;
-}
-.shot img,
-.shot video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-}
-.shot video { object-position: left top; }
-.wall:has(.shot:hover) .shot:not(:hover) { opacity: 0.55; }
-.work { font-size: 14.5px; }
-.work header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 14px;
-  margin: 12px 0 3px;
-}
-.work h2 {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-.work header span {
+.panel {
+  --start: calc(var(--before) * (var(--shut) + var(--gap)) + var(--past-open) * (var(--open) - var(--shut)));
+  position: relative;
   flex: none;
-  color: var(--quiet);
+  overflow: hidden;
+  width: var(--shut);
+  border-radius: 26px;
+  background: #105666;
+  color: var(--beige);
+  transition: width var(--move), height var(--move);
 }
-.work ul,
-.job ul {
+.panel.is-open { width: var(--open); }
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100cqw;
+  height: var(--tall);
+  background: var(--painting) left top / cover;
+  transform: translateX(calc(-1 * var(--start)));
+  transition: transform var(--move);
+}
+.panel-name {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 26px;
+  background: linear-gradient(transparent 40%, rgba(var(--shade), 0.92) 88%);
+  cursor: pointer;
+  transition: opacity 0.4s;
+}
+.panel-name span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 400 27px/1.25 var(--script);
+  white-space: nowrap;
+}
+.is-open .panel-name { opacity: 0; pointer-events: none; }
+.panel:has(.panel-name:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+.panel-inside {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: var(--open);
+  height: 100%;
+  padding: clamp(16px, 3cqw, 26px);
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  margin-top: 8px;
-  padding-left: 16px;
-  list-style: disc;
+  justify-content: space-between;
+  gap: 14px;
+  background: linear-gradient(transparent 50%, rgba(var(--shade), 0.92) 74%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0s 0.3s;
 }
-.work .made { margin-top: 8px; }
-.work .links { margin-top: 2px; }
-.work .links a { padding: 9px 0; color: var(--link); }
-.smaller { margin-top: 44px; font-size: 14px; }
-.smaller > div {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 26px;
-  margin-top: 6px;
+.is-open .panel-inside {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s 0.25s, visibility 0s;
 }
-.smaller h3 { font-size: 14.5px; font-weight: 600; }
-.smaller h3 a { display: inline-block; padding: 6px 0 4px; }
+.panel-shot {
+  display: block;
+  flex: 0 1 auto;
+  min-height: 0;
+  aspect-ratio: 398 / 282;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(10, 51, 35, 0.45);
+}
+.panel-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.panel h2 { font: 400 32px/1.25 var(--script); }
+.panel p { margin-top: 9px; font-size: 15.5px; }
+.panel .links { margin-top: 2px; }
+.panel .links a { padding: 9px 0; font-size: 14.5px; }
+.smaller { margin-top: 26px; font-size: 14.5px; line-height: 1.7; }
+
+/* Stacked, where five panels side by side would be slivers */
+@container (max-width: 549px) {
+  .panels {
+    --gap: 8px;
+    --shut: 68px;
+    --open: clamp(408px, 78cqw, 440px);
+    --tall: calc(var(--open) + 4 * (var(--shut) + var(--gap)));
+    flex-direction: column;
+  }
+  .panel { width: 100%; height: var(--shut); border-radius: 22px; }
+  .panel.is-open { width: 100%; height: var(--open); }
+  .panel::before {
+    background-image: var(--painting-phone);
+    transform: translateY(calc(-1 * var(--start)));
+  }
+  .panel-name {
+    align-items: center;
+    justify-content: flex-start;
+    padding: 6px 20px 0;
+    background: linear-gradient(90deg, rgba(var(--shade), 0.88) 30%, transparent 85%);
+  }
+  .panel-name span { writing-mode: horizontal-tb; transform: none; }
+  .panel-inside { width: 100%; height: var(--open); padding: 16px 16px 8px; gap: 14px; }
+  .panel-shot { flex: 1 1 0; aspect-ratio: auto; }
+  .panel p { margin-top: 5px; }
+  .panel .links { margin-top: 0; }
+  .panel .links a { padding: 12px 0; }
+}
+/* The screen gets a little more room than the other pages */
+@media (min-width: 1101px) and (max-width: 1699px) {
+  .page:has(.screen) { column-gap: clamp(48px, 9.5vw, 138px); }
+  .main:has(.screen) { max-width: 866px; }
+}
 
 /* ══════════════════════════════════════════════════════════════════════
    EXPERIENCE AND ABOUT
@@ -264,6 +336,12 @@ a:hover { text-decoration-thickness: 2px; }
   flex-direction: column;
   gap: 22px;
   max-width: 660px;
+}
+.job ul {
+  display: flex;
+  flex-direction: column;
+  padding-left: 16px;
+  list-style: disc;
 }
 .column .script + p { margin-top: 4px; }
 .job {
@@ -350,7 +428,6 @@ a:hover { text-decoration-thickness: 2px; }
     transform: none;
   }
 
-  .work .links a { padding: 12px 0; }
   .job { grid-template-columns: 84px minmax(0, 1fr); gap: 16px; }
 }
 /* Between a phone and a desktop the pond draws its wide scene */
@@ -359,10 +436,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 /* Too narrow for columns: phones, and the right side of a phone held sideways */
 @media (max-width: 599px), (min-width: 821px) and (max-width: 960px) and (max-height: 560px) {
-  .wall, .smaller > div, .habits { grid-template-columns: minmax(0, 1fr); }
-  .wall, .wall > div { gap: 40px; }
-  .smaller > div { gap: 12px; }
-  .habits { gap: 18px; }
+  .habits { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }
 /* Big monitors: keep everything together in the middle, a little larger */
 @media (min-width: 1700px) {

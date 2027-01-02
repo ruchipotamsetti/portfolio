@@ -31,12 +31,8 @@ export const sections = [
 
 export interface Project {
   readonly title: string;
-  /** What kind of thing it is, in a word or two. */
-  readonly kind: string;
-  readonly description: string;
-  /** Two or three facts, each one checkable. */
-  readonly facts: readonly string[];
-  readonly tools: readonly string[];
+  /** One short sentence. The write-ups hold the details. */
+  readonly line: string;
   /** The first link is also where the picture goes. */
   readonly links: readonly {
     readonly label: string;
@@ -46,115 +42,68 @@ export interface Project {
   readonly picture: {
     readonly src: string;
     readonly alt: string;
-    /** Height of the frame when it is 1080 wide. */
+    readonly width: number;
     readonly height: number;
-    /** Demo video, played without sound while it is on screen. `src` is its first frame. */
-    readonly video?: string;
+    /** The part to keep in view when the picture is cropped, as a CSS object-position. */
+    readonly focus: string;
   };
 }
 
-/** Shown left, right, left, right. */
+/** The panels of the painted screen, in order. The first one starts open. */
 export const projects: readonly Project[] = [
   {
     title: "Year End Notes",
-    kind: "Website",
-    description:
-      "Make a jar, share the link, and friends and family leave you notes with doodles and stickers. It stays sealed until midnight on January 1, in your own time zone.",
-    facts: [
-      "Friends need no account to leave a note.",
-      "It held 14 jars and 37 notes five days after it went live.",
-      "Built with Claude from my idea. I set the art direction and tested it by hand.",
+    line: "Friends fill a jar with notes, sealed until January\u00a01. My idea and art direction, built with Claude.",
+    links: [
+      { label: "Visit the site", href: "https://yearendnotes.vercel.app/", kind: "live" },
     ],
-    tools: ["Next.js", "Supabase", "Vercel"],
-    links: [{ label: "Visit the site", href: "https://yearendnotes.vercel.app/", kind: "live" }],
-    picture: {
-      src: "/projects/yearendnotes-demo-poster.webp",
-      video: "/projects/yearendnotes-demo.mp4",
-      alt: "Year End Notes: the home page, then a note being written and dropped into a jar",
-      height: 567,
-    },
+    picture: { src: "/projects/panel-year-end-notes.webp", alt: "The Year End Notes home page", width: 1040, height: 546, focus: "50% 50%" },
   },
   {
     title: "JobYoink",
-    kind: "Chrome extension",
-    description:
-      "Copies the details and description of a job post in one click, ready to paste into Claude or ChatGPT.",
-    facts: [
-      "Works on six job sites, and each one hides its details in a different place.",
-      "If a detail is missing, it says so.",
-      "No servers and no network requests.",
-    ],
-    tools: ["JavaScript", "Manifest V3"],
+    line: "Copies a job post in one click, ready for Claude or ChatGPT.",
     links: [
-      {
-        label: "Chrome Web Store",
-        href: "https://chromewebstore.google.com/detail/ikdnfoolhpimkopiblhmphjgkihimllp",
-        kind: "store",
-      },
+      { label: "Chrome Web Store", href: "https://chromewebstore.google.com/detail/ikdnfoolhpimkopiblhmphjgkihimllp", kind: "store" },
       { label: "How I built it", href: "/projects/jobyoink", kind: "write-up" },
       { label: "Code", href: "https://github.com/ruchipotamsetti/jobyoink", kind: "github" },
     ],
-    picture: { src: "/projects/wall-jobyoink.webp", alt: "The JobYoink popup in light and dark", height: 800 },
+    picture: { src: "/projects/panel-jobyoink.webp", alt: "The JobYoink popup with the details of a job post", width: 758, height: 1320, focus: "50% 0%" },
+  },
+  {
+    title: "Bean Journal",
+    line: "Suggests coffee drinks you can make with what you already own. Still in progress.",
+    links: [
+      { label: "Visit the site", href: "https://my-bean-journal.vercel.app/", kind: "live" },
+    ],
+    picture: { src: "/projects/panel-bean-journal.webp", alt: "The Bean Journal home page", width: 1000, height: 630, focus: "50% 30%" },
   },
   {
     title: "StreamRank",
-    kind: "Backend",
-    description:
-      "A movie recommender that keeps up with you. Every click streams through Kafka into Redis and shapes what it shows next.",
-    facts: [
-      "Cached picks come back in about 0.2\u00a0ms (p50).",
-      "Peak memory at 10,000 users went from 839\u00a0MB to 79\u00a0MB.",
-      "Claude Code suggested the speedups. I kept them only after 11 tests showed the picks had not changed.",
-    ],
-    tools: ["Python", "Kafka", "Redis", "scikit-learn", "Docker"],
+    line: "A movie recommender that changes with every click.",
     links: [
       { label: "How I built it", href: "/projects/streamrank", kind: "write-up" },
       { label: "Code", href: "https://github.com/ruchipotamsetti/StreamRank", kind: "github" },
     ],
-    picture: {
-      src: "/projects/streamrank-demo-poster.webp",
-      video: "/projects/streamrank-demo.mp4",
-      alt: "StreamRank: picking a user, clicking titles and watching the recommendations change",
-      height: 760,
-    },
+    picture: { src: "/projects/panel-streamrank.webp", alt: "StreamRank with a list of movies and its recommendations", width: 710, height: 532, focus: "0% 0%" },
   },
   {
     title: "Research Agent",
-    kind: "AI tool",
-    description:
-      "Upload a research paper and get a short digest: its field, a summary, keywords, related work and ideas for what to study next.",
-    facts: [
-      "Llama 3.3 70B, through Groq, sorts the paper, sums it up and suggests next steps.",
-      "spaCy picks out the keywords and names.",
-    ],
-    tools: ["Python", "Groq", "spaCy", "Streamlit"],
+    line: "Upload a research paper and get back a short digest.",
     links: [
       { label: "Try it", href: "https://multi-tool-ra.streamlit.app/", kind: "live" },
       { label: "Code", href: "https://github.com/ruchipotamsetti/multi-tool-ra", kind: "github" },
     ],
-    picture: {
-      src: "/projects/wall-research-agent.webp",
-      alt: "The research assistant with an uploaded paper and its summary",
-      height: 600,
-    },
+    picture: { src: "/projects/panel-research-agent.webp", alt: "The research assistant with a paper uploaded", width: 1000, height: 701, focus: "0% 0%" },
   },
 ];
 
+/** One sentence under the panels: "Smaller things: [title], [note], and [title], [note]." */
 export const smallerProjects: readonly { readonly title: string; readonly href: string; readonly note: string }[] = [
-  {
-    title: "The Midnight Sale",
-    href: "https://ruchipotamsetti.github.io/midnight-sale/",
-    note: "A small clay film about a mouse who sells milk by candlelight.",
-  },
-  {
-    title: "Bean Journal",
-    href: "https://my-bean-journal.vercel.app/",
-    note: "A coffee journal that suggests drinks you can make with what you already own. Still in progress.",
-  },
+  { title: "The Midnight Sale", href: "https://ruchipotamsetti.github.io/midnight-sale/", note: "a clay film" },
   {
     title: "TeleVitality Connect",
     href: "https://github.com/ruchipotamsetti/TeleVitality_Connect",
-    note: "A telemedicine platform by a team of 4. I built the Go APIs for doctor accounts and wrote 49 unit tests.",
+    note: "a telemedicine project by a team of\u00a04",
   },
 ];
 
