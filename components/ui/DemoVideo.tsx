@@ -16,8 +16,8 @@ interface DemoVideoProps {
 /**
  * DemoVideo plays a short, muted, looping product demo, and only while it's on
  * screen, so it doesn't download or run in the background. Until it plays, the
- * poster image shows. People who prefer reduced motion get the poster and
- * playback controls instead of autoplay.
+ * poster image shows. People who prefer reduced motion get the poster, with
+ * playback controls when `controls` is set, instead of autoplay.
  */
 export default function DemoVideo({ src, poster, label, className, controls = false }: DemoVideoProps): JSX.Element {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -56,7 +56,7 @@ export default function DemoVideo({ src, poster, label, className, controls = fa
       loop
       playsInline
       preload="none"
-      controls={controls || reducedMotion}
+      controls={controls}
       aria-label={label}
     >
       <source src={src} type="video/mp4" />

@@ -1,80 +1,61 @@
 "use client";
 
+import Image from "next/image";
 import type { JSX } from "react";
-import { useCallback, useState } from "react";
-import { TONE_LABELS, experienceEntries } from "@content/portfolio";
+import { useState } from "react";
+import { jobs, resume, schools } from "@content/portfolio";
+import { trackClick } from "@/lib/analytics";
 
-/**
- * Experience: a timeline of roles. Each row shows the year, role and one-line
- * result; opening it shows the dates, context, every bullet and the stack.
- * The most recent role starts open. The dot colors follow the legend above.
- */
+/** One lily, opening a little more with each job. Newest first, so the bud is at the bottom. */
 export default function Experience(): JSX.Element {
-  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set([experienceEntries[0]?.id ?? ""]));
-
-  const toggle = useCallback((id: string) => {
-    setOpen((current) => {
-      const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  }, []);
+  const [open, setOpen] = useState<string | null>(jobs[0].id);
 
   return (
-    <section id="experience" className="section wrap">
-      <h2 className="section-title">Experience</h2>
-      <ul className="legend" aria-label="What the colors mean">
-        {Object.entries(TONE_LABELS).map(([tone, label]) => (
-          <li key={tone} className={`t-${tone}`}>
-            <span className="tone-dot" aria-hidden="true" />
-            {label}
-          </li>
-        ))}
-      </ul>
-
-      <ol className="timeline">
-        {experienceEntries.map((entry) => {
-          const isOpen = open.has(entry.id);
-          const panelId = `xp-panel-${entry.id}`;
-          return (
-            <li key={entry.id} className={`xp t-${entry.tone}${isOpen ? " is-open" : ""}`}>
-              <span className="xp-rail" aria-hidden="true">
-                <span className="xp-dot" />
-              </span>
-              <div className="xp-card">
-              <button
-                type="button"
-                className="xp-head"
-                aria-expanded={isOpen}
-                aria-controls={panelId}
-                onClick={() => toggle(entry.id)}
-              >
-                <span className="xp-year">{entry.year}</span>
-                <span className="xp-main">
-                  <span className="xp-role">{entry.role}</span>
-                  <span className="xp-org">{entry.organization}</span>
-                </span>
-                <span className="xp-summary">{entry.summary}</span>
-                <span className="xp-toggle" aria-hidden="true">
-                  {isOpen ? "−" : "+"}
-                </span>
-              </button>
-              <div id={panelId} className="xp-panel" hidden={!isOpen}>
-                <p className="xp-period">{entry.period}</p>
-                {entry.context ? <p className="xp-context">{entry.context}</p> : null}
-                <ul className="xp-bullets">
-                  {entry.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
+    <div className="column">
+      <div>
+        <h1 className="script">My work so far</h1>
+        <p>Newest first. The lily opens a little more with each job.</p>
+      </div>
+      {jobs.map((job, i) => {
+        const isOpen = open === job.id;
+        return (
+          <article className="job" key={job.id}>
+            <Image src={`/pond/lily-${jobs.length - 1 - i}.webp`} alt="" width={248} height={172} />
+            <div>
+              <h2>{job.organization}</h2>
+              <p className="quiet">{job.when}</p>
+              <p>{job.about}</p>
+              <div id={`job-${job.id}`} hidden={!isOpen}>
+                <ul>
+                  {job.built.map((item) => (
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
-                <p className="xp-stack">{entry.stack}</p>
+                <p>Made with {job.tools.join(", ")}</p>
               </div>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-    </section>
+              <button
+                type="button"
+                className="plain-button text-link"
+                aria-expanded={isOpen}
+                aria-controls={`job-${job.id}`}
+                aria-label={`${isOpen ? "Close" : "What I built there"}, ${job.organization}, ${job.when}`}
+                onClick={() => setOpen(isOpen ? null : job.id)}
+              >
+                {isOpen ? "Close" : "What I built there"}
+              </button>
+            </div>
+          </article>
+        );
+      })}
+      <section>
+        <h2 className="script-small">Schools</h2>
+        {schools.map((school) => (
+          <p key={school}>{school}</p>
+        ))}
+        <a className="resume" href={resume} download {...trackClick("Resume download", { location: "experience" })}>
+          Download my resume
+        </a>
+      </section>
+    </div>
   );
 }

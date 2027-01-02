@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { JSX, ReactNode } from "react";
 import DemoVideo from "@components/ui/DemoVideo";
-import type { Block, CaseStudy, CaseStudySection } from "@content/caseStudies";
+import type { Block, CaseStudy } from "@content/caseStudies";
 import { trackClick } from "@/lib/analytics";
 
 /** Renders `backtick` spans as inline code; everything else as plain text. */
@@ -122,28 +122,13 @@ interface CaseStudyArticleProps {
 
 type View = "article" | "slides";
 
-function SectionHeading({ section, doodle }: { section: CaseStudySection; doodle?: string }): JSX.Element {
-  if (!doodle) return <h2>{section.heading}</h2>;
-  return (
-    <div className="flex items-center gap-4">
-      <div className="relative h-16 w-16 flex-shrink-0 sm:h-20 sm:w-20">
-        <div className="doodle-bubble absolute inset-[-6%] rounded-full" />
-        <Image src={doodle} alt="" fill sizes="5rem" className="object-contain" unoptimized />
-      </div>
-      <h2>{section.heading}</h2>
-    </div>
-  );
-}
-
 /**
  * CaseStudyArticle is the long-form page for one project. Readers can switch
  * between a scrolling article and a slides view where each section is one slide
  * (buttons, arrow keys or swipe). The choice is kept in the URL as ?view=slides
- * so a slides link can be shared. The character appears once, at the end.
+ * so a slides link can be shared.
  */
 export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps): JSX.Element {
-  const lastSection = study.sections.length - 1;
-
   const [view, setView] = useState<View>("article");
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -249,12 +234,12 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
   const slideLabel = (i: number) => (i === 0 ? "Overview" : study.sections[i - 1].heading);
 
   return (
-    <main className="case-study mx-auto w-full max-w-3xl px-6 pb-20 pt-8 md:pt-12">
-      <Link href="/#projects" className="cs-back">
+    <article className="case-study">
+      <Link href="/projects" className="cs-back">
         Back to all projects
       </Link>
 
-      <header className="mt-8">
+      <header className="mt-3">
         <p className="cs-area">{study.area}</p>
         <h1 className="cs-title">{study.title}</h1>
         <p className="cs-summary">{study.summary}</p>
@@ -273,7 +258,7 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
         </dl>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-x-5">
             {study.github ? (
               <a
                 href={study.github}
@@ -282,7 +267,7 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
                 className="cs-button"
                 {...trackClick("Project link", { project: study.title, link: "github", location: "write-up" })}
               >
-                Code on GitHub ↗
+                Code on GitHub
               </a>
             ) : null}
             {study.live ? (
@@ -293,7 +278,7 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
                 className="cs-button"
                 {...trackClick("Project link", { project: study.title, link: "live", location: "write-up" })}
               >
-                {study.liveLabel ?? "Try it live"} ↗
+                {study.liveLabel ?? "Try it live"}
               </a>
             ) : null}
           </div>
@@ -349,9 +334,9 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
             </ul>
           </nav>
 
-          {study.sections.map((section, i) => (
+          {study.sections.map((section) => (
             <section key={section.id} id={section.id} className="cs-section">
-              <SectionHeading section={section} doodle={i === lastSection ? study.closingDoodle : undefined} />
+              <h2>{section.heading}</h2>
               {section.blocks.map((block, b) => renderBlock(block, b))}
             </section>
           ))}
@@ -368,7 +353,6 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
           <div
             ref={viewportRef}
             className="cs-deck-viewport"
-           
             onScroll={checkOverflow}
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
@@ -417,10 +401,7 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
                 </div>
               ) : (
                 <div className="cs-section !mt-0">
-                  <SectionHeading
-                    section={study.sections[index - 1]}
-                    doodle={index - 1 === lastSection ? study.closingDoodle : undefined}
-                  />
+                  <h2>{study.sections[index - 1].heading}</h2>
                   {study.sections[index - 1].blocks.map((block, b) => renderBlock(block, b))}
                 </div>
               )}
@@ -462,7 +443,7 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
       )}
 
       <footer className="cs-end">
-        <Link href="/#projects" className="cs-button">
+        <Link href="/projects" className="cs-button">
           Back to all projects
         </Link>
         {next ? (
@@ -471,6 +452,6 @@ export default function CaseStudyArticle({ study, next }: CaseStudyArticleProps)
           </Link>
         ) : null}
       </footer>
-    </main>
+    </article>
   );
 }

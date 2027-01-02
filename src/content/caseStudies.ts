@@ -59,8 +59,6 @@ export interface CaseStudy {
   /** Image used when the page is shared (1200 × 630). */
   readonly shareImage: string;
   readonly sections: readonly CaseStudySection[];
-  /** Character pose shown next to the closing section. */
-  readonly closingDoodle: string;
 }
 
 export const caseStudies: readonly CaseStudy[] = [
@@ -235,7 +233,6 @@ export const caseStudies: readonly CaseStudy[] = [
         ],
       },
     ],
-    closingDoodle: "/character/new_idea.webp",
   },
   {
     slug: "jobyoink",
@@ -388,7 +385,6 @@ export const caseStudies: readonly CaseStudy[] = [
         ],
       },
     ],
-    closingDoodle: "/character/new_idea.webp",
   },
 ];
 

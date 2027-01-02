@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { JSX } from "react";
 import CaseStudyArticle from "@components/case-study/CaseStudyArticle";
+import PageFrame from "@components/layout/PageFrame";
 import { caseStudies, getCaseStudy } from "@content/caseStudies";
 
 interface ProjectPageProps {
@@ -53,5 +54,9 @@ export default async function ProjectPage({ params }: ProjectPageProps): Promise
   const index = caseStudies.findIndex((s) => s.slug === slug);
   const next = caseStudies[(index + 1) % caseStudies.length];
 
-  return <CaseStudyArticle study={study} next={next.slug === study.slug ? undefined : next} />;
+  return (
+    <PageFrame current="/projects">
+      <CaseStudyArticle study={study} next={next.slug === study.slug ? undefined : next} />
+    </PageFrame>
+  );
 }
